@@ -12,7 +12,7 @@ Gregor Krykon, 21, has been developing software out of passion for six years. Wi
 - More agent tools: Codex, Cursor, Antigravity + CLI, Hermes, OpenClaw, Coder, DeepSeek Harness
 - Infrastructure & networking (in use on his own servers): Traefik, Cloudflare Tunnel, Cloudflare Access, Tailscale, Docker Compose, self-hosted GitHub Actions runners, Docker registry, Prometheus, Grafana, restic
 - Daily (at work and in own projects): Python, Pytest, Playwright, GitHub Actions, Git, Docker, Linux
-- Hands-on (used at work or in own projects): Allure, FastAPI, PostgreSQL, TypeScript, React, Next.js
+- Hands-on (used at work or in own projects): Allure, FastAPI, PostgreSQL, TypeScript, React, Next.js, tomedo
 - Familiar (first experience): Kubernetes, Helm, Flutter, Redis, Shopware, WordPress
 
 ## Projects
@@ -25,7 +25,6 @@ Gregor Krykon, 21, has been developing software out of passion for six years. Wi
 - Samhain murder-mystery dinner app - Flutter companion app (since May 2026) for Samhain Verlag's dinner boxes, content from a Directus backend, each game downloaded once and playable offline, solution unlocked with the box's EAN; on Google Play: https://play.google.com/store/apps/details?id=de.samhainverlag.krimidinner
 - Samhain content platform - content moved from the app code into Directus, from which the app and the website fetch their data without new releases
 - samhain-verlag.de - static Astro site replacing the old WordPress site, same content as the app, deploy script with backup and automatic rollback: https://samhain-verlag.de
-- Sweatvalley Bingo - real-time classroom bingo (React, Socket.io)
 - krimispiele.com - Shopware shop for Samhain Verlag, set up and maintained: https://krimispiele.com
 - krimidinnerverzeichnis.de - directory of murder-mystery dinner providers in the German-speaking region: https://krimidinnerverzeichnis.de
 - Part-time job (since 2026): IT support and building up the internal systems of a medical practice, including a physical-to-virtual migration of the Windows server onto Proxmox (August 2026), system documentation and a backup concept for the patient data

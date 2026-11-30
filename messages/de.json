@@ -94,10 +94,6 @@
       "title": "samhain-verlag.de",
       "desc": "Ich habe die alte WordPress-Seite des Verlags durch eine statische Astro-Seite ersetzt, die dieselben Inhalte wie die App nutzt. Vor jedem Deployment sichert ein Skript den aktuellen Stand und rollt bei Fehlern automatisch zurück."
     },
-    "sweatvalley_bingo": {
-      "title": "Sweatvalley Bingo",
-      "desc": "Ein Bingo für den Unterricht, bei dem jeder per Code beitritt und live seine Karte abhakt. Ich habe es mit React und Socket.io gebaut und auf meinem Server online gebracht."
-    },
     "krimispiele": {
       "title": "krimispiele.com",
       "desc": "Hier verkauft der Samhain Verlag seine Krimidinner-Spiele. Ich habe den Shopware-Shop eingerichtet und kümmere mich seitdem um die Pflege."

@@ -32,6 +32,12 @@ describe('StackSection', () => {
     expect(screen.queryByText('Vue.js')).toBeNull()
   })
 
+  it('links tomedo to its product page', () => {
+    render(<StackSection />)
+    const link = screen.getByRole('link', { name: /tomedo/ })
+    expect(link).toHaveAttribute('href', 'https://tomedo.de/')
+  })
+
   it('shows the technologies of my own servers as documentation links', () => {
     render(<StackSection />)
     for (const label of [
