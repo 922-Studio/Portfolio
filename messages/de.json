@@ -19,7 +19,7 @@
   "about": {
     "heading": "Über mich",
     "body1": "Ich bin Gregor, 21. Ich entwickle seit 6 Jahren Software aus Leidenschaft.",
-    "body2": "Von Spielen über Web-Shops bin ich bei Automatisierung und Entwicklung gelandet. Bei der FELLOWPRO AG arbeite ich an CI/CD, Testautomatisierung und DevOps; privat betreibe ich eigene Projekte auf selbst gehosteter Infrastruktur. Meine Ausbildung schließe ich im Februar 2027 ab.",
+    "body2": "Von Spielen über Web-Shops bin ich bei Automatisierung und Entwicklung gelandet. Bei der FELLOWPRO AG arbeite ich an CI/CD, Testautomatisierung und DevOps; privat betreibe ich meine Projekte auf fünf eigenen Servern und kümmere mich dort auch um Netzwerk und Betrieb. Meine Ausbildung schließe ich im Februar 2027 ab.",
     "body3": "Meine eigenen Projekte baue ich hauptsächlich mit KI: Ich entwerfe Spezifikation, Plan, Prüfkriterien und KI-Agenten und setze dann mit Claude Code die Entwicklung mit meinem eigenen, selbst gebauten Harness um. Bei der FELLOWPRO habe ich eine Reihe Claude-Skills für den Entwickleralltag entwickelt und im Team eingeführt, unter anderem mit einer begleiteten Einführung in Claude Code. Ich bin motiviert, mit KI-gestützter Entwicklung oder auch durch herkömmliche Prozesse das meiste Potential aus der investierten Zeit rauszuholen.",
     "body4": "Mein Ansatz: Bauen, testen, shippen, optimieren, repeat.",
     "photos_label": "Das bin ich"
@@ -28,6 +28,7 @@
     "heading": "Technik",
     "categories": {
       "ai": "KI-Entwicklung",
+      "infra": "Infrastruktur & Netzwerk",
       "agents": "Weitere Agent-Tools",
       "daily": "Täglich",
       "practical": "Praktisch eingesetzt",
@@ -35,6 +36,7 @@
     },
     "levelHints": {
       "ai": "Damit baue ich meine eigenen Projekte",
+      "infra": "Läuft auf meinen eigenen Servern",
       "agents": "Ausprobiert und im Alltag eingesetzt",
       "daily": "Im Job und in meinen eigenen Projekten",
       "practical": "Im Job oder in eigenen Projekten genutzt",
@@ -70,7 +72,7 @@
     },
     "homelab": {
       "title": "Mein Homelab",
-      "desc": "Meine Projekte laufen auf drei Servern, die ich selbst eingerichtet habe. Dabei habe ich viel über Docker, Traefik und Monitoring gelernt, oft auch aus Fehlern."
+      "desc": "Ich betreibe fünf eigene Server, auf denen meine Projekte laufen. Traefik übernimmt das Routing, Zugriffe aus dem Internet laufen über Cloudflare Tunnel und Access, und Tailscale verbindet meine eigenen Geräte. Deployt wird über eigene GitHub-Actions-Runner, und mit Prometheus und Grafana behalte ich den Überblick. Dabei habe ich viel über Netzwerke, Docker und Monitoring gelernt, oft auch aus Fehlern."
     },
     "workflows": {
       "title": "Wiederverwendbare CI/CD-Workflows",

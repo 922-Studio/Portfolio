@@ -16,11 +16,14 @@ import {
   SiWordpress,
   SiFastapi,
   SiTypescript,
+  SiCloudflare,
+  SiTailscale,
+  SiTraefikproxy,
   SiReact,
   SiFlutter,
   SiPostgresql,
 } from 'react-icons/si';
-import {LuFactory, LuLayers, LuMessageSquareCode, LuRepeat, LuWorkflow} from 'react-icons/lu';
+import {LuDatabaseBackup, LuFactory, LuLayers, LuMessageSquareCode, LuRepeat, LuServer, LuShieldCheck, LuWorkflow} from 'react-icons/lu';
 import {useTranslations} from 'next-intl';
 import type {IconType} from 'react-icons';
 
@@ -29,7 +32,7 @@ type StackItem = {Icon: IconType | null; label: string; color: string; lightColo
 // Concept tiles without a brand icon use the accent colour.
 const ACCENT = '#6366F1';
 
-// Tiers are deliberately honest: "daily" = at work and in my own projects,
+// Tiers are deliberately honest: "infra" = runs on my own servers, "daily" = at work and in my own projects,
 // "practical" = used at work or in my own projects, "familiar" = first experience.
 const CATEGORIES: {key: string; items: StackItem[]}[] = [
   {
@@ -42,6 +45,21 @@ const CATEGORIES: {key: string; items: StackItem[]}[] = [
       {Icon: LuLayers,               label: 'Context Engineering', color: ACCENT, docUrl: 'https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents'},
       {Icon: LuMessageSquareCode,    label: 'Prompt Engineering',  color: ACCENT, docUrl: 'https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview'},
       {Icon: SiModelcontextprotocol, label: 'MCP',                 color: 'currentColor', docUrl: 'https://modelcontextprotocol.io'},
+    ],
+  },
+  {
+    key: 'infra',
+    items: [
+      {Icon: SiTraefikproxy,   label: 'Traefik',             color: '#24A1C1', docUrl: 'https://doc.traefik.io/traefik/'},
+      {Icon: SiCloudflare,     label: 'Cloudflare Tunnel',   color: '#F38020', docUrl: 'https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/'},
+      {Icon: LuShieldCheck,    label: 'Cloudflare Access',   color: '#F38020', docUrl: 'https://developers.cloudflare.com/cloudflare-one/policies/access/'},
+      {Icon: SiTailscale,      label: 'Tailscale',           color: 'currentColor', docUrl: 'https://tailscale.com/kb'},
+      {Icon: SiDocker,         label: 'Docker Compose',      color: '#2496ED', docUrl: 'https://docs.docker.com/compose/'},
+      {Icon: LuServer,         label: 'Self-hosted Runners', color: '#2088FF', docUrl: 'https://docs.github.com/en/actions/concepts/runners/self-hosted-runners'},
+      {Icon: SiDocker,         label: 'Docker Registry',     color: '#2496ED', docUrl: 'https://distribution.github.io/distribution/'},
+      {Icon: SiPrometheus,     label: 'Prometheus',          color: '#E6522C', docUrl: 'https://prometheus.io/docs/'},
+      {Icon: SiGrafana,        label: 'Grafana',             color: '#F46800', docUrl: 'https://grafana.com/docs/grafana/latest/'},
+      {Icon: LuDatabaseBackup, label: 'restic',              color: ACCENT, docUrl: 'https://restic.readthedocs.io'},
     ],
   },
   {
@@ -60,8 +78,6 @@ const CATEGORIES: {key: string; items: StackItem[]}[] = [
     key: 'practical',
     items: [
       {Icon: null,         label: 'Allure',     color: '#A855F7', docUrl: 'https://allurereport.org/docs/'},
-      {Icon: SiPrometheus, label: 'Prometheus', color: '#E6522C', docUrl: 'https://prometheus.io/docs/'},
-      {Icon: SiGrafana,    label: 'Grafana',    color: '#F46800', docUrl: 'https://grafana.com/docs/grafana/latest/'},
       {Icon: SiFastapi,    label: 'FastAPI',    color: '#009688', docUrl: 'https://fastapi.tiangolo.com'},
       {Icon: SiPostgresql, label: 'PostgreSQL', color: '#4169E1', docUrl: 'https://www.postgresql.org/docs/'},
       {Icon: SiKubernetes, label: 'Kubernetes', color: '#326CE5', docUrl: 'https://kubernetes.io/docs/'},
@@ -121,7 +137,7 @@ function TierGroup({title, hint, items}: {title: string; hint: string; items: St
 
 export function StackSection() {
   const t = useTranslations('stack');
-  const [ai, ...tiers] = CATEGORIES;
+  const [ai, infra, ...tiers] = CATEGORIES;
 
   return (
     <section id="stack" className="px-6 py-20">
@@ -131,6 +147,7 @@ export function StackSection() {
 
       <div className="mx-auto mt-12 max-w-3xl space-y-12">
         <TierGroup title={t(`categories.${ai.key}`)} hint={t(`levelHints.${ai.key}`)} items={ai.items} />
+        <TierGroup title={t(`categories.${infra.key}`)} hint={t(`levelHints.${infra.key}`)} items={infra.items} />
         <div>
           <h3 className="mb-2 text-center text-sm font-medium uppercase tracking-wider text-text-muted">
             {t('categories.agents')}

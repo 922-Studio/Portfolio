@@ -22,6 +22,7 @@ const TAG_DOCS: Record<string, string> = {
   Prometheus: 'https://prometheus.io/docs/',
   Grafana: 'https://grafana.com/docs/grafana/latest/',
   Cloudflare: 'https://developers.cloudflare.com',
+  Tailscale: 'https://tailscale.com/kb',
   MkDocs: 'https://www.mkdocs.org',
   PostgreSQL: 'https://www.postgresql.org/docs/',
   FastAPI: 'https://fastapi.tiangolo.com',
@@ -64,17 +65,17 @@ const PROJECTS: Project[] = [
     agentBuilt: true,
   },
   {
+    key: 'homelab',
+    icon: Container,
+    tags: ['Docker', 'Traefik', 'Cloudflare', 'Tailscale', 'Prometheus', 'Grafana'],
+    agentBuilt: true,
+  },
+  {
     key: 'nodewar',
     icon: Gamepad2,
     image: '/images/projects/nodewar.webp',
     liveUrl: 'https://nodewar.922-studio.com',
     tags: ['TypeScript', 'Fastify', 'PostgreSQL', 'Playwright'],
-    agentBuilt: true,
-  },
-  {
-    key: 'homelab',
-    icon: Container,
-    tags: ['Docker', 'Traefik', 'Prometheus', 'Grafana'],
     agentBuilt: true,
   },
   {

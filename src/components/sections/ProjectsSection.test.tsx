@@ -85,6 +85,13 @@ describe('ProjectsSection', () => {
     expect(titles).toHaveLength(12 * 3)
   })
 
+  it('shows the homelab card right after the agent harness', () => {
+    render(<ProjectsSection />)
+    const titles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
+    expect(titles[1]).toBe('My homelab')
+    expect(screen.getAllByText(/five servers of my own/)).toHaveLength(3)
+  })
+
   it('links the Samhain app card to its public Play Store listing', () => {
     render(<ProjectsSection />)
     const links = screen

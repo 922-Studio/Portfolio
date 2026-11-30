@@ -19,7 +19,7 @@
   "about": {
     "heading": "About Me",
     "body1": "I'm Gregor, 21. I have been developing software out of passion for 6 years.",
-    "body2": "From games and web shops I ended up in automation and development. At FELLOWPRO AG I work on CI/CD, test automation and DevOps; privately I run my own projects on self-hosted infrastructure. I finish my apprenticeship in February 2027.",
+    "body2": "From games and web shops I ended up in automation and development. At FELLOWPRO AG I work on CI/CD, test automation and DevOps; privately I run my projects on five servers of my own, where I also take care of networking and operations. I finish my apprenticeship in February 2027.",
     "body3": "I build my own projects mainly with AI: I design the spec, the plan, the acceptance criteria and AI agents, and then carry out the development with Claude Code in my own self-built harness. At FELLOWPRO I developed a set of Claude skills for everyday developer work and introduced them in the team, including a guided introduction to Claude Code. I'm motivated to get the most out of the time invested, with AI-assisted development or with conventional processes.",
     "body4": "My approach: build, test, ship, optimise, repeat.",
     "photos_label": "That's me"
@@ -28,6 +28,7 @@
     "heading": "Tech Stack",
     "categories": {
       "ai": "AI development",
+      "infra": "Infrastructure & networking",
       "agents": "More agent tools",
       "daily": "Daily",
       "practical": "Hands-on",
@@ -35,6 +36,7 @@
     },
     "levelHints": {
       "ai": "How I build my own projects",
+      "infra": "In use on my own servers",
       "agents": "Tried and used in practice",
       "daily": "At work and in my own projects",
       "practical": "Used at work or in my own projects",
@@ -70,7 +72,7 @@
     },
     "homelab": {
       "title": "My homelab",
-      "desc": "My projects run on three servers that I set up myself. Along the way I learned a lot about Docker, Traefik and monitoring, often from my own mistakes."
+      "desc": "I run five servers of my own, and that is where my projects live. Traefik handles the routing, Cloudflare Tunnel and Access handle access from the internet, and Tailscale connects my own machines. Deployments go through my own GitHub Actions runners, and I keep an eye on things with Prometheus and Grafana. Along the way I learned a lot about networking, Docker and monitoring, often from my own mistakes."
     },
     "workflows": {
       "title": "Reusable CI/CD workflows",
