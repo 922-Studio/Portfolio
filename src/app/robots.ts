@@ -1,6 +1,11 @@
 import type {MetadataRoute} from 'next';
+import {isNoindex} from '@/noindex';
 
 export default function robots(): MetadataRoute.Robots {
+  if (isNoindex()) {
+    return {rules: [{userAgent: '*', disallow: '/'}]};
+  }
+
   return {
     rules: [
       {userAgent: '*', allow: '/'},

@@ -21,7 +21,6 @@ Gregor Krykon, 21, has been developing software out of passion for six years. Wi
 - Homelab - three self-hosted servers set up by himself (Docker, Traefik, Prometheus, Grafana)
 - Reusable CI/CD workflows - shared GitHub Actions workflows used by all his repos, easier to maintain and to start new projects: https://github.com/922-Studio/workflows
 - Personal dashboard (HomeAPI / HomeUI / HomeCollector) - finances, sleep data and server status in one app (FastAPI, PostgreSQL, React, TypeScript)
-- Kicker - foosball app: games recorded on the phone, Elo-based leaderboard; first version online after two days
 - Samhain murder-mystery dinner app - Flutter companion app (since May 2026) for Samhain Verlag's dinner boxes, content from a Directus backend, each game downloaded once and playable offline, solution unlocked with the box's EAN; on Google Play: https://play.google.com/store/apps/details?id=de.samhainverlag.krimidinner
 - Samhain content platform - content moved from the app code into Directus, from which the app and the website fetch their data without new releases
 - samhain-verlag.de - static Astro site replacing the old WordPress site, same content as the app, deploy script with backup and automatic rollback: https://samhain-verlag.de

@@ -80,10 +80,6 @@
       "title": "Mein Dashboard",
       "desc": "Finanzen, Schlafdaten und Serverstatus hatte ich vorher in verschiedenen Tools, jetzt sehe ich alles in einer eigenen App. Daran habe ich gelernt, wie API, Hintergrunddienst und Frontend zusammenspielen."
     },
-    "kicker": {
-      "title": "Kicker",
-      "desc": "Mit der App tragen wir unsere Kicker-Spiele am Handy ein, die Rangliste ergibt sich aus Elo-Werten. Die erste Version war nach zwei Tagen online, danach habe ich sie Schritt für Schritt erweitert."
-    },
     "samhain_app": {
       "title": "Samhain Krimidinner-App",
       "desc": "Für die Krimidinner-Boxen des Samhain Verlags habe ich eine Begleit-App mit Flutter gebaut, die im Google Play Store verfügbar ist. Die Inhalte kommen aus meinem CDN bei Cloudflare, jeder Krimi wird einmal heruntergeladen und läuft danach auch offline. Die Auflösung bleibt gesperrt, bis man sie mit der EAN der Box freischaltet."
