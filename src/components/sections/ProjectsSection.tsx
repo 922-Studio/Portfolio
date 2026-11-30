@@ -15,7 +15,6 @@ const TAG_DOCS: Record<string, string> = {
   JavaScript: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
   React: 'https://react.dev',
   'Node.js': 'https://nodejs.org/en/docs',
-  'Socket.io': 'https://socket.io/docs/v4/',
   Docker: 'https://docs.docker.com',
   'GitHub Actions': 'https://docs.github.com/en/actions',
   Traefik: 'https://doc.traefik.io/traefik/',
@@ -112,14 +111,6 @@ const PROJECTS: Project[] = [
     image: '/images/projects/samhain-website.webp',
     tags: ['Astro', 'TypeScript', 'Cloudflare'],
     liveUrl: 'https://samhain-verlag.de',
-    agentBuilt: true,
-  },
-  {
-    key: 'sweatvalley_bingo',
-    image: '/images/projects/sweatvalley-bingo.png',
-    tags: ['React', 'Node.js', 'Socket.io', 'Docker'],
-    liveUrl: 'https://sweatvalley-bingo.922-studio.com',
-    repoUrl: 'https://github.com/922-Studio/sweatvalley_bingo',
     agentBuilt: true,
   },
   {

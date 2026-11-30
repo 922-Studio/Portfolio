@@ -20,7 +20,6 @@ describe('ProjectsSection', () => {
     // Carousel triples the slides - use getAllBy to handle duplicates
     expect(screen.getAllByText('krimispiele.com').length).toBeGreaterThan(0)
     expect(screen.getAllByText('samhain-verlag.de').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Sweatvalley Bingo').length).toBeGreaterThan(0)
     expect(screen.getAllByText('krimidinnerverzeichnis.de').length).toBeGreaterThan(0)
     expect(screen.getAllByText('My homelab').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Reusable CI/CD workflows').length).toBeGreaterThan(0)
@@ -53,18 +52,13 @@ describe('ProjectsSection', () => {
   it('responds to clicking the Previous button without throwing', () => {
     render(<ProjectsSection />)
     fireEvent.click(screen.getByRole('button', { name: 'Previous project' }))
-    expect(screen.getAllByText('Sweatvalley Bingo').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('krimispiele.com').length).toBeGreaterThan(0)
   })
 
   it('only links to the public workflows repository, not to private repos', () => {
     render(<ProjectsSection />)
     const repoLinks = screen.getAllByTitle('GitHub').map((a) => a.getAttribute('href'))
-    expect(new Set(repoLinks)).toEqual(
-      new Set([
-        'https://github.com/922-Studio/sweatvalley_bingo',
-        'https://github.com/922-Studio/workflows',
-      ]),
-    )
+    expect(new Set(repoLinks)).toEqual(new Set(['https://github.com/922-Studio/workflows']))
   })
 
   it('renders tags without a docs link as plain text and with one as link', () => {
@@ -74,15 +68,15 @@ describe('ProjectsSection', () => {
 
   it('marks AI-natively built projects with the Claude Code badge', () => {
     render(<ProjectsSection />)
-    // 9 of 12 cards carry the badge; the carousel renders every card three times
-    expect(screen.getAllByText('Built with Claude Code')).toHaveLength(9 * 3)
+    // 8 of 11 cards carry the badge; the carousel renders every card three times
+    expect(screen.getAllByText('Built with Claude Code')).toHaveLength(8 * 3)
   })
 
   it('leads with the agent harness card', () => {
     render(<ProjectsSection />)
     const titles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
     expect(titles[0]).toBe('My own agent harness (orchestrator) for Claude Code')
-    expect(titles).toHaveLength(12 * 3)
+    expect(titles).toHaveLength(11 * 3)
   })
 
   it('shows the homelab card right after the agent harness', () => {
