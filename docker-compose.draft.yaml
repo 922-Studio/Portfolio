@@ -19,6 +19,7 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.portfolio-draft.rule=Host(`gregor-draft.922-studio.com`)"
       - "traefik.http.routers.portfolio-draft.entrypoints=web"
+      - "traefik.http.routers.portfolio-draft.middlewares=access-jwt@file"
       - "traefik.http.services.portfolio-draft.loadbalancer.server.port=3000"
 
 networks:
