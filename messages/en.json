@@ -80,10 +80,6 @@
       "title": "My dashboard",
       "desc": "I used to keep finances, sleep data and server status in different tools, now I see everything in an app of my own. Building it taught me how an API, a background service and a frontend work together."
     },
-    "kicker": {
-      "title": "Kicker",
-      "desc": "We use the app to record our foosball games on our phones, and the leaderboard comes from Elo ratings. The first version was online after two days, after that I extended it step by step."
-    },
     "samhain_app": {
       "title": "Samhain murder-mystery dinner app",
       "desc": "For Samhain Verlag's murder-mystery dinner boxes I built a Flutter companion app, available on Google Play. The content comes from my CDN on Cloudflare; each game is downloaded once and then works offline too. The solution stays locked until you unlock it with the box's EAN."

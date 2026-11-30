@@ -1,6 +1,6 @@
 'use client';
 
-import {Bot, ChevronLeft, ChevronRight, Container, Gamepad2, GitMerge, LayoutDashboard, Library, ServerCog, Smartphone, Trophy} from 'lucide-react';
+import {Bot, ChevronLeft, ChevronRight, Container, Gamepad2, GitMerge, LayoutDashboard, Library, ServerCog, Smartphone} from 'lucide-react';
 import type {LucideIcon} from 'lucide-react';
 import {useTranslations} from 'next-intl';
 import Image from 'next/image';
@@ -89,13 +89,6 @@ const PROJECTS: Project[] = [
     icon: LayoutDashboard,
     image: '/images/projects/homeui.webp',
     tags: ['FastAPI', 'PostgreSQL', 'React', 'TypeScript'],
-    agentBuilt: true,
-  },
-  {
-    key: 'kicker',
-    icon: Trophy,
-    image: '/images/projects/kicker.webp',
-    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Playwright'],
     agentBuilt: true,
   },
   {

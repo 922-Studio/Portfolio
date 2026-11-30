@@ -3,6 +3,7 @@ import {setRequestLocale} from 'next-intl/server';
 import {getTranslations} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
 import {MapPin, Mail} from 'lucide-react';
+import {isNoindex} from '@/noindex';
 
 type Props = {
   params: Promise<{locale: string}>;
@@ -15,7 +16,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   return {
     title: `${t('title')} — 922 Studio`,
     description: t('subheading'),
-    robots: {index: true, follow: true},
+    robots: {index: !isNoindex(), follow: !isNoindex()},
   };
 }
 

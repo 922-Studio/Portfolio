@@ -25,7 +25,6 @@ describe('ProjectsSection', () => {
     expect(screen.getAllByText('My homelab').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Reusable CI/CD workflows').length).toBeGreaterThan(0)
     expect(screen.getAllByText('My dashboard').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Kicker').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Samhain content platform').length).toBeGreaterThan(0)
     expect(screen.getAllByText('My own agent harness (orchestrator) for Claude Code').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Nodewar – browser idle game').length).toBeGreaterThan(0)
@@ -75,15 +74,15 @@ describe('ProjectsSection', () => {
 
   it('marks AI-natively built projects with the Claude Code badge', () => {
     render(<ProjectsSection />)
-    // 10 of 13 cards carry the badge; the carousel renders every card three times
-    expect(screen.getAllByText('Built with Claude Code')).toHaveLength(10 * 3)
+    // 9 of 12 cards carry the badge; the carousel renders every card three times
+    expect(screen.getAllByText('Built with Claude Code')).toHaveLength(9 * 3)
   })
 
   it('leads with the agent harness card', () => {
     render(<ProjectsSection />)
     const titles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
     expect(titles[0]).toBe('My own agent harness (orchestrator) for Claude Code')
-    expect(titles).toHaveLength(13 * 3)
+    expect(titles).toHaveLength(12 * 3)
   })
 
   it('links the Samhain app card to its public Play Store listing', () => {
