@@ -85,6 +85,7 @@ const CATEGORIES: {key: string; items: StackItem[]}[] = [
       {Icon: SiShopware,   label: 'Shopware',   color: '#189EFF', docUrl: 'https://docs.shopware.com'},
       {Icon: SiWordpress,  label: 'WordPress',  color: '#21759B', docUrl: 'https://developer.wordpress.org'},
       {Icon: SiReact,      label: 'React',      color: '#61DAFB', docUrl: 'https://react.dev'},
+      {Icon: null,         label: 'tomedo',     color: ACCENT, docUrl: 'https://tomedo.de/'},
     ],
   },
   {
