@@ -28,7 +28,7 @@ describe('ProjectsSection', () => {
     expect(screen.getAllByText('My own agent harness (orchestrator) for Claude Code').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Nodewar – browser idle game').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Samhain murder-mystery dinner app').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Part-time job: IT for a medical practice').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Part-time job: IT and tomedo at a medical practice').length).toBeGreaterThan(0)
   })
 
   it('renders Previous and Next navigation buttons', () => {
@@ -96,8 +96,17 @@ describe('ProjectsSection', () => {
 
   it('renders the medical practice card without a link', () => {
     render(<ProjectsSection />)
-    const title = screen.getAllByText('Part-time job: IT for a medical practice')[0]
+    const title = screen.getAllByText('Part-time job: IT and tomedo at a medical practice')[0]
     expect(title.closest('a')).toBeNull()
+  })
+
+  it('shows the medical practice card tags as docs links', () => {
+    render(<ProjectsSection />)
+    for (const tag of ['tomedo', 'macOS', 'Windows Server', 'Proxmox VE', 'UniFi', 'Synology DSM', 'NUT']) {
+      const links = screen.getAllByRole('link', { name: tag })
+      expect(links.length).toBeGreaterThan(0)
+      expect(links[0].getAttribute('href')).toMatch(/^https:\/\//)
+    }
   })
 
   it('renders project live links as external anchors', () => {

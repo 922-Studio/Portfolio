@@ -103,8 +103,8 @@
       "desc": "Anyone looking for a murder-mystery dinner finds providers from the German-speaking region on one page here. I built the site for an organiser of crime events."
     },
     "praxis_it": {
-      "title": "Part-time job: IT for a medical practice",
-      "desc": "In a part-time job I do IT support for a medical practice and build up its internal systems. This included moving the old physical Windows server onto a new Proxmox host as a virtual machine. I documented the systems and worked out a backup concept for the patient data."
+      "title": "Part-time job: IT and tomedo at a medical practice",
+      "desc": "Since April 2026 I have been doing the IT support for a medical practice in a part-time job: server, network, workstations, support and documentation. The support includes the practice software tomedo on macOS, for example I traced a workstation's connection failure to a macOS permission and fixed it remotely. I also virtualised the physical Windows server onto new hardware with Proxmox VE, tested the new system without a network connection first and then switched over in about 45 minutes. On top of that I set up an iPad for digital patient forms in tomedo with a user manual, did network cabling and added a UPS with automatic shutdown."
     }
   },
   "testimonials": {

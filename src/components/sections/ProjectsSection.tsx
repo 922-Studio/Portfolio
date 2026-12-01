@@ -39,8 +39,13 @@ const TAG_DOCS: Record<string, string> = {
   Astro: 'https://docs.astro.build',
   Fastify: 'https://fastify.dev/docs/latest/',
   Dart: 'https://dart.dev/guides',
-  Proxmox: 'https://pve.proxmox.com/pve-docs/',
+  tomedo: 'https://tomedo.de',
+  macOS: 'https://www.apple.com/macos/',
+  'Proxmox VE': 'https://pve.proxmox.com/pve-docs/',
   'Windows Server': 'https://learn.microsoft.com/en-us/windows-server/',
+  UniFi: 'https://www.ui.com',
+  'Synology DSM': 'https://www.synology.com/en-global/dsm',
+  NUT: 'https://networkupstools.org',
 };
 
 type Project = {
@@ -128,7 +133,7 @@ const PROJECTS: Project[] = [
   {
     key: 'praxis_it',
     icon: ServerCog,
-    tags: ['Proxmox', 'Windows Server'],
+    tags: ['tomedo', 'macOS', 'Windows Server', 'Proxmox VE', 'UniFi', 'Synology DSM', 'NUT'],
   },
 ];
 
