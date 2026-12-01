@@ -103,8 +103,8 @@
       "desc": "Wer ein Krimidinner sucht, findet hier Anbieter aus dem deutschsprachigen Raum auf einer Seite. Die Seite habe ich für einen Veranstalter von Krimi-Events gebaut."
     },
     "praxis_it": {
-      "title": "Minijob: IT in einer Arztpraxis",
-      "desc": "In einem Minijob mache ich den IT-Support für eine Arztpraxis und baue die praxisinternen Systeme auf. Dazu gehörte der Umzug des alten physischen Windows-Servers als virtuelle Maschine auf einen neuen Proxmox-Host. Die Systeme habe ich dokumentiert und ein Backup-Konzept für die Patientendaten erarbeitet."
+      "title": "Minijob: IT und tomedo in einer Arztpraxis",
+      "desc": "Seit April 2026 mache ich im Minijob die IT-Betreuung für eine Arztpraxis: Server, Netzwerk, Arbeitsplätze, Support und Dokumentation. Zum Support gehört die Praxissoftware tomedo auf macOS, zum Beispiel habe ich den Verbindungsausfall eines Arbeitsplatzes auf eine macOS-Berechtigung zurückgeführt und remote gelöst. Außerdem habe ich den physischen Windows-Server auf neue Hardware mit Proxmox VE virtualisiert, das neue System vorher ohne Netzanbindung getestet und danach in rund 45 Minuten umgestellt. Dazu kamen ein iPad für digitale Patientenformulare in tomedo mit einem Handbuch für die Anwender, Netzwerkverkabelung und eine USV mit automatischem Herunterfahren."
     }
   },
   "testimonials": {
