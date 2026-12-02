@@ -19,7 +19,7 @@
   "about": {
     "heading": "About Me",
     "body1": "I'm Gregor, 21. I have been developing software out of passion for 6 years.",
-    "body2": "From games and web shops I ended up in automation and development. At FELLOWPRO AG I work on CI/CD, test automation and DevOps; privately I run my own projects on self-hosted infrastructure. I finish my apprenticeship in February 2027.",
+    "body2": "From games and web shops I ended up in automation and development. At FELLOWPRO AG I work on CI/CD, test automation and DevOps; privately I run my projects on five servers of my own, where I also take care of networking and operations. I finish my apprenticeship in February 2027.",
     "body3": "I build my own projects mainly with AI: I design the spec, the plan, the acceptance criteria and AI agents, and then carry out the development with Claude Code in my own self-built harness. At FELLOWPRO I developed a set of Claude skills for everyday developer work and introduced them in the team, including a guided introduction to Claude Code. I'm motivated to get the most out of the time invested, with AI-assisted development or with conventional processes.",
     "body4": "My approach: build, test, ship, optimise, repeat.",
     "photos_label": "That's me"
@@ -28,6 +28,7 @@
     "heading": "Tech Stack",
     "categories": {
       "ai": "AI development",
+      "infra": "Infrastructure & networking",
       "agents": "More agent tools",
       "daily": "Daily",
       "practical": "Hands-on",
@@ -35,6 +36,7 @@
     },
     "levelHints": {
       "ai": "How I build my own projects",
+      "infra": "In use on my own servers",
       "agents": "Tried and used in practice",
       "daily": "At work and in my own projects",
       "practical": "Used at work or in my own projects",
@@ -70,7 +72,7 @@
     },
     "homelab": {
       "title": "My homelab",
-      "desc": "My projects run on three servers that I set up myself. Along the way I learned a lot about Docker, Traefik and monitoring, often from my own mistakes."
+      "desc": "I run five servers of my own, and that is where my projects live. Traefik handles the routing, Cloudflare Tunnel and Access handle access from the internet, and Tailscale connects my own machines. Deployments go through my own GitHub Actions runners, and I keep an eye on things with Prometheus and Grafana. Along the way I learned a lot about networking, Docker and monitoring, often from my own mistakes."
     },
     "workflows": {
       "title": "Reusable CI/CD workflows",
@@ -79,10 +81,6 @@
     "home_ecosystem": {
       "title": "My dashboard",
       "desc": "I used to keep finances, sleep data and server status in different tools, now I see everything in an app of my own. Building it taught me how an API, a background service and a frontend work together."
-    },
-    "kicker": {
-      "title": "Kicker",
-      "desc": "We use the app to record our foosball games on our phones, and the leaderboard comes from Elo ratings. The first version was online after two days, after that I extended it step by step."
     },
     "samhain_app": {
       "title": "Samhain murder-mystery dinner app",
@@ -96,10 +94,6 @@
       "title": "samhain-verlag.de",
       "desc": "I replaced the publisher's old WordPress site with a static Astro site that uses the same content as the app. Before every deployment a script backs up the current state and rolls back automatically if something fails."
     },
-    "sweatvalley_bingo": {
-      "title": "Sweatvalley Bingo",
-      "desc": "A bingo for the classroom where everyone joins with a code and ticks off their card live. I built it with React and Socket.io and put it online on my server."
-    },
     "krimispiele": {
       "title": "krimispiele.com",
       "desc": "This is where Samhain Verlag sells its murder-mystery dinner games. I set up the Shopware shop and have looked after it ever since."
@@ -109,8 +103,8 @@
       "desc": "Anyone looking for a murder-mystery dinner finds providers from the German-speaking region on one page here. I built the site for an organiser of crime events."
     },
     "praxis_it": {
-      "title": "Part-time job: IT for a medical practice",
-      "desc": "In a part-time job I do IT support for a medical practice and build up its internal systems. This included moving the old physical Windows server onto a new Proxmox host as a virtual machine. I documented the systems and worked out a backup concept for the patient data."
+      "title": "Part-time job: IT and tomedo at a medical practice",
+      "desc": "Since April 2026 I have been doing the IT support for a medical practice in a part-time job: server, network, workstations, support and documentation. The support includes the practice software tomedo on macOS, for example I traced a workstation's connection failure to a macOS permission and fixed it remotely. I also virtualised the physical Windows server onto new hardware with Proxmox VE, tested the new system without a network connection first and then switched over in about 45 minutes. On top of that I set up an iPad for digital patient forms in tomedo with a user manual, did network cabling and added a UPS with automatic shutdown."
     }
   },
   "testimonials": {

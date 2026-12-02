@@ -19,7 +19,7 @@
   "about": {
     "heading": "Über mich",
     "body1": "Ich bin Gregor, 21. Ich entwickle seit 6 Jahren Software aus Leidenschaft.",
-    "body2": "Von Spielen über Web-Shops bin ich bei Automatisierung und Entwicklung gelandet. Bei der FELLOWPRO AG arbeite ich an CI/CD, Testautomatisierung und DevOps; privat betreibe ich eigene Projekte auf selbst gehosteter Infrastruktur. Meine Ausbildung schließe ich im Februar 2027 ab.",
+    "body2": "Von Spielen über Web-Shops bin ich bei Automatisierung und Entwicklung gelandet. Bei der FELLOWPRO AG arbeite ich an CI/CD, Testautomatisierung und DevOps; privat betreibe ich meine Projekte auf fünf eigenen Servern und kümmere mich dort auch um Netzwerk und Betrieb. Meine Ausbildung schließe ich im Februar 2027 ab.",
     "body3": "Meine eigenen Projekte baue ich hauptsächlich mit KI: Ich entwerfe Spezifikation, Plan, Prüfkriterien und KI-Agenten und setze dann mit Claude Code die Entwicklung mit meinem eigenen, selbst gebauten Harness um. Bei der FELLOWPRO habe ich eine Reihe Claude-Skills für den Entwickleralltag entwickelt und im Team eingeführt, unter anderem mit einer begleiteten Einführung in Claude Code. Ich bin motiviert, mit KI-gestützter Entwicklung oder auch durch herkömmliche Prozesse das meiste Potential aus der investierten Zeit rauszuholen.",
     "body4": "Mein Ansatz: Bauen, testen, shippen, optimieren, repeat.",
     "photos_label": "Das bin ich"
@@ -28,6 +28,7 @@
     "heading": "Technik",
     "categories": {
       "ai": "KI-Entwicklung",
+      "infra": "Infrastruktur & Netzwerk",
       "agents": "Weitere Agent-Tools",
       "daily": "Täglich",
       "practical": "Praktisch eingesetzt",
@@ -35,6 +36,7 @@
     },
     "levelHints": {
       "ai": "Damit baue ich meine eigenen Projekte",
+      "infra": "Läuft auf meinen eigenen Servern",
       "agents": "Ausprobiert und im Alltag eingesetzt",
       "daily": "Im Job und in meinen eigenen Projekten",
       "practical": "Im Job oder in eigenen Projekten genutzt",
@@ -70,7 +72,7 @@
     },
     "homelab": {
       "title": "Mein Homelab",
-      "desc": "Meine Projekte laufen auf drei Servern, die ich selbst eingerichtet habe. Dabei habe ich viel über Docker, Traefik und Monitoring gelernt, oft auch aus Fehlern."
+      "desc": "Ich betreibe fünf eigene Server, auf denen meine Projekte laufen. Traefik übernimmt das Routing, Zugriffe aus dem Internet laufen über Cloudflare Tunnel und Access, und Tailscale verbindet meine eigenen Geräte. Deployt wird über eigene GitHub-Actions-Runner, und mit Prometheus und Grafana behalte ich den Überblick. Dabei habe ich viel über Netzwerke, Docker und Monitoring gelernt, oft auch aus Fehlern."
     },
     "workflows": {
       "title": "Wiederverwendbare CI/CD-Workflows",
@@ -79,10 +81,6 @@
     "home_ecosystem": {
       "title": "Mein Dashboard",
       "desc": "Finanzen, Schlafdaten und Serverstatus hatte ich vorher in verschiedenen Tools, jetzt sehe ich alles in einer eigenen App. Daran habe ich gelernt, wie API, Hintergrunddienst und Frontend zusammenspielen."
-    },
-    "kicker": {
-      "title": "Kicker",
-      "desc": "Mit der App tragen wir unsere Kicker-Spiele am Handy ein, die Rangliste ergibt sich aus Elo-Werten. Die erste Version war nach zwei Tagen online, danach habe ich sie Schritt für Schritt erweitert."
     },
     "samhain_app": {
       "title": "Samhain Krimidinner-App",
@@ -96,10 +94,6 @@
       "title": "samhain-verlag.de",
       "desc": "Ich habe die alte WordPress-Seite des Verlags durch eine statische Astro-Seite ersetzt, die dieselben Inhalte wie die App nutzt. Vor jedem Deployment sichert ein Skript den aktuellen Stand und rollt bei Fehlern automatisch zurück."
     },
-    "sweatvalley_bingo": {
-      "title": "Sweatvalley Bingo",
-      "desc": "Ein Bingo für den Unterricht, bei dem jeder per Code beitritt und live seine Karte abhakt. Ich habe es mit React und Socket.io gebaut und auf meinem Server online gebracht."
-    },
     "krimispiele": {
       "title": "krimispiele.com",
       "desc": "Hier verkauft der Samhain Verlag seine Krimidinner-Spiele. Ich habe den Shopware-Shop eingerichtet und kümmere mich seitdem um die Pflege."
@@ -109,8 +103,8 @@
       "desc": "Wer ein Krimidinner sucht, findet hier Anbieter aus dem deutschsprachigen Raum auf einer Seite. Die Seite habe ich für einen Veranstalter von Krimi-Events gebaut."
     },
     "praxis_it": {
-      "title": "Minijob: IT in einer Arztpraxis",
-      "desc": "In einem Minijob mache ich den IT-Support für eine Arztpraxis und baue die praxisinternen Systeme auf. Dazu gehörte der Umzug des alten physischen Windows-Servers als virtuelle Maschine auf einen neuen Proxmox-Host. Die Systeme habe ich dokumentiert und ein Backup-Konzept für die Patientendaten erarbeitet."
+      "title": "Minijob: IT und tomedo in einer Arztpraxis",
+      "desc": "Seit April 2026 mache ich im Minijob die IT-Betreuung für eine Arztpraxis: Server, Netzwerk, Arbeitsplätze, Support und Dokumentation. Zum Support gehört die Praxissoftware tomedo auf macOS, zum Beispiel habe ich den Verbindungsausfall eines Arbeitsplatzes auf eine macOS-Berechtigung zurückgeführt und remote gelöst. Außerdem habe ich den physischen Windows-Server auf neue Hardware mit Proxmox VE virtualisiert, das neue System vorher ohne Netzanbindung getestet und danach in rund 45 Minuten umgestellt. Dazu kamen ein iPad für digitale Patientenformulare in tomedo mit einem Handbuch für die Anwender, Netzwerkverkabelung und eine USV mit automatischem Herunterfahren."
     }
   },
   "testimonials": {

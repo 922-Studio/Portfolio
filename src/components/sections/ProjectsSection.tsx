@@ -1,6 +1,6 @@
 'use client';
 
-import {Bot, ChevronLeft, ChevronRight, Container, Gamepad2, GitMerge, LayoutDashboard, Library, ServerCog, Smartphone, Trophy} from 'lucide-react';
+import {Bot, ChevronLeft, ChevronRight, Container, Gamepad2, GitMerge, LayoutDashboard, Library, ServerCog, Smartphone} from 'lucide-react';
 import type {LucideIcon} from 'lucide-react';
 import {useTranslations} from 'next-intl';
 import Image from 'next/image';
@@ -15,13 +15,13 @@ const TAG_DOCS: Record<string, string> = {
   JavaScript: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
   React: 'https://react.dev',
   'Node.js': 'https://nodejs.org/en/docs',
-  'Socket.io': 'https://socket.io/docs/v4/',
   Docker: 'https://docs.docker.com',
   'GitHub Actions': 'https://docs.github.com/en/actions',
   Traefik: 'https://doc.traefik.io/traefik/',
   Prometheus: 'https://prometheus.io/docs/',
   Grafana: 'https://grafana.com/docs/grafana/latest/',
   Cloudflare: 'https://developers.cloudflare.com',
+  Tailscale: 'https://tailscale.com/kb',
   MkDocs: 'https://www.mkdocs.org',
   PostgreSQL: 'https://www.postgresql.org/docs/',
   FastAPI: 'https://fastapi.tiangolo.com',
@@ -39,8 +39,13 @@ const TAG_DOCS: Record<string, string> = {
   Astro: 'https://docs.astro.build',
   Fastify: 'https://fastify.dev/docs/latest/',
   Dart: 'https://dart.dev/guides',
-  Proxmox: 'https://pve.proxmox.com/pve-docs/',
+  tomedo: 'https://tomedo.de',
+  macOS: 'https://www.apple.com/macos/',
+  'Proxmox VE': 'https://pve.proxmox.com/pve-docs/',
   'Windows Server': 'https://learn.microsoft.com/en-us/windows-server/',
+  UniFi: 'https://www.ui.com',
+  'Synology DSM': 'https://www.synology.com/en-global/dsm',
+  NUT: 'https://networkupstools.org',
 };
 
 type Project = {
@@ -64,17 +69,17 @@ const PROJECTS: Project[] = [
     agentBuilt: true,
   },
   {
+    key: 'homelab',
+    icon: Container,
+    tags: ['Docker', 'Traefik', 'Cloudflare', 'Tailscale', 'Prometheus', 'Grafana'],
+    agentBuilt: true,
+  },
+  {
     key: 'nodewar',
     icon: Gamepad2,
     image: '/images/projects/nodewar.webp',
     liveUrl: 'https://nodewar.922-studio.com',
     tags: ['TypeScript', 'Fastify', 'PostgreSQL', 'Playwright'],
-    agentBuilt: true,
-  },
-  {
-    key: 'homelab',
-    icon: Container,
-    tags: ['Docker', 'Traefik', 'Prometheus', 'Grafana'],
     agentBuilt: true,
   },
   {
@@ -89,13 +94,6 @@ const PROJECTS: Project[] = [
     icon: LayoutDashboard,
     image: '/images/projects/homeui.webp',
     tags: ['FastAPI', 'PostgreSQL', 'React', 'TypeScript'],
-    agentBuilt: true,
-  },
-  {
-    key: 'kicker',
-    icon: Trophy,
-    image: '/images/projects/kicker.webp',
-    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Playwright'],
     agentBuilt: true,
   },
   {
@@ -121,14 +119,6 @@ const PROJECTS: Project[] = [
     agentBuilt: true,
   },
   {
-    key: 'sweatvalley_bingo',
-    image: '/images/projects/sweatvalley-bingo.png',
-    tags: ['React', 'Node.js', 'Socket.io', 'Docker'],
-    liveUrl: 'https://sweatvalley-bingo.922-studio.com',
-    repoUrl: 'https://github.com/922-Studio/sweatvalley_bingo',
-    agentBuilt: true,
-  },
-  {
     key: 'krimispiele',
     image: '/images/projects/krimispiel.png',
     tags: ['Shopware', 'PHP'],
@@ -143,7 +133,7 @@ const PROJECTS: Project[] = [
   {
     key: 'praxis_it',
     icon: ServerCog,
-    tags: ['Proxmox', 'Windows Server'],
+    tags: ['tomedo', 'macOS', 'Windows Server', 'Proxmox VE', 'UniFi', 'Synology DSM', 'NUT'],
   },
 ];
 

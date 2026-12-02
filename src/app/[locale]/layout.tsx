@@ -3,6 +3,7 @@ import {setRequestLocale} from 'next-intl/server';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {notFound} from 'next/navigation';
 import {routing} from '@/i18n/routing';
+import {isNoindex} from '@/noindex';
 import {Space_Grotesk, Inter} from 'next/font/google';
 import {Header} from '@/components/Header';
 import {BottomNav} from '@/components/BottomNav';
@@ -61,6 +62,7 @@ export async function generateMetadata({params}: {params: Promise<{locale: strin
     twitter: {
       card: 'summary_large_image',
     },
+    ...(isNoindex() && {robots: {index: false, follow: false}}),
   };
 }
 

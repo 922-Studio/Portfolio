@@ -1,0 +1,59 @@
+name: Portfolio Deploy Draft
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - gregor-draft
+
+concurrency:
+  group: portfolio-deploy-draft
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    name: Lint and unit tests
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:unit:ci
+
+  # No GA measurement ID and no search engine indexing for the draft.
+  build:
+    name: Build and push draft image
+    needs: checks
+    uses: 922-Studio/workflows/.github/workflows/docker-build.yml@main
+    with:
+      registry_url: registry.922-studio.com
+      image_name: portfolio
+      tag: draft
+      build_args: |
+        SITE_NOINDEX=true
+      push: true
+    secrets:
+      REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+      REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+      PAT_GITHUB: ${{ secrets.PAT_GITHUB }}
+
+  deploy:
+    name: Deploy draft to antares
+    needs: build
+    uses: 922-Studio/workflows/.github/workflows/deploy-docker.yml@main
+    with:
+      docker_compose_file: docker-compose.draft.yaml
+      service_name: portfolio-draft
+      image: registry.922-studio.com/portfolio:draft
+      deploy_target: antares
+      environment: draft
+    secrets:
+      PAT_GITHUB: ${{ secrets.PAT_GITHUB }}
+      REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+      REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
