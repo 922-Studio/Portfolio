@@ -7,6 +7,10 @@ Personal portfolio website for Gregor Krykon - Junior Software Developer, DevOps
 
 Single-page site with sections: Hero, About, Stack, Projects (carousel), Certifications, Testimonials, Contact, Impressum. Dark/light theme with class-based switching. Fully responsive.
 
+## Draft preview
+
+The long-lived branch `gregor-draft` is deployed to [gregor-draft.922-studio.com](https://gregor-draft.922-studio.com). Open pull requests against it; each push runs `.github/workflows/deploy-draft.yml` (lint, unit tests, image `portfolio:draft`, container `portfolio-draft` from `docker-compose.draft.yaml`). Production is not affected. The draft build has no analytics and is not indexable (build arg `SITE_NOINDEX=true`).
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -47,7 +51,8 @@ The container runs on port 3000. Traefik handles domain routing and TLS on the s
 
 | Variable | Description |
 |----------|-------------|
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 measurement ID (build-time arg) |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 measurement ID (build-time arg); empty disables analytics |
+| `SITE_NOINDEX` | `true` blocks search engines: robots meta, `X-Robots-Tag`, `robots.txt` (build-time arg, default off) |
 
 The GA measurement ID is injected as a Docker build argument (`--build-arg`) and baked into the static output at build time.
 

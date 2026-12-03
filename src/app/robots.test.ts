@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import robots from './robots'
 
 describe('robots', () => {
@@ -42,5 +42,11 @@ describe('robots', () => {
     for (const rule of result.rules) {
       expect(rule.allow).toBe('/')
     }
+  })
+
+  it('disallows everything and omits the sitemap in a noindex build', () => {
+    vi.stubEnv('SITE_NOINDEX', 'true')
+    expect(robots()).toEqual({ rules: [{ userAgent: '*', disallow: '/' }] })
+    vi.unstubAllEnvs()
   })
 })

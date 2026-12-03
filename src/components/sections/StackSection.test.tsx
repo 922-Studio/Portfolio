@@ -3,10 +3,10 @@ import { render, screen } from '@testing-library/react'
 import { StackSection } from './StackSection'
 
 describe('StackSection', () => {
-  it('renders the AI group, the agent tools and the three honest tiers', () => {
+  it('renders the AI group, infrastructure, the agent tools and the three honest tiers', () => {
     render(<StackSection />)
     const groups = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
-    expect(groups).toEqual(['AI development', 'More agent tools', 'Daily', 'Hands-on', 'Familiar'])
+    expect(groups).toEqual(['AI development', 'Infrastructure & networking', 'More agent tools', 'Daily', 'Hands-on', 'Familiar'])
   })
 
   it('shows AI topics as plain icon tiles with short labels only', () => {
@@ -30,6 +30,36 @@ describe('StackSection', () => {
     expect(screen.getByRole('link', { name: 'Git' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Kubernetes' })).toBeInTheDocument()
     expect(screen.queryByText('Vue.js')).toBeNull()
+  })
+
+  it('links tomedo to its product page', () => {
+    render(<StackSection />)
+    const link = screen.getByRole('link', { name: /tomedo/ })
+    expect(link).toHaveAttribute('href', 'https://tomedo.de/')
+  })
+
+  it('shows the technologies of my own servers as documentation links', () => {
+    render(<StackSection />)
+    for (const label of [
+      'Traefik',
+      'Cloudflare Tunnel',
+      'Cloudflare Access',
+      'Tailscale',
+      'Docker Compose',
+      'Self-hosted Runners',
+      'Docker Registry',
+      'Prometheus',
+      'Grafana',
+      'restic',
+    ]) {
+      expect(screen.getByRole('link', { name: label }).getAttribute('href')).toMatch(/^https:\/\//)
+    }
+  })
+
+  it('lists no technology in two tiers', () => {
+    render(<StackSection />)
+    const labels = screen.getAllByRole('link').map((a) => a.textContent)
+    expect(new Set(labels).size).toBe(labels.length)
   })
 
   it('lists Claude Code only once', () => {

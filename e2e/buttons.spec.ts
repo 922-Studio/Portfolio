@@ -151,7 +151,6 @@ test.describe('Projects Section', () => {
 
   test('project cards link to correct live URLs', async ({page}) => {
     const expectedUrls = [
-      'https://sweatvalley-bingo.922-studio.com',
       'https://krimispiele.com',
       'https://samhain-verlag.de',
       'https://krimidinnerverzeichnis.de',
