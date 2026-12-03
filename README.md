@@ -7,6 +7,20 @@ Personal portfolio website for Gregor Krykon - Junior Software Developer, DevOps
 
 Single-page site with sections: Hero, About, Stack, Projects (carousel), Certifications, Testimonials, Contact, Impressum. Dark/light theme with class-based switching. Fully responsive.
 
+```mermaid
+flowchart LR
+    V["Visitor browser"] --> T["Traefik (TLS, routing)"]
+    T --> A["Next.js app (App Router, standalone)"]
+    A --> I["next-intl routing: /de and /en"]
+    I --> S["Sections: Hero, About, Stack, Projects, Certifications, Testimonials, Contact, Impressum"]
+    M["messages/de.json + en.json"] --> I
+    G["Git push to main"] --> W["922-Studio/workflows (test, build, push)"]
+    W --> R["Private Docker registry"]
+    R --> T
+    D["gregor-draft branch"] --> P["Draft preview (noindex)"]
+    P --> T
+```
+
 ## Draft preview
 
 The long-lived branch `gregor-draft` is deployed to [gregor-draft.922-studio.com](https://gregor-draft.922-studio.com). Open pull requests against it; each push runs `.github/workflows/deploy-draft.yml` (lint, unit tests, image `portfolio:draft`, container `portfolio-draft` from `docker-compose.draft.yaml`). Production is not affected. The draft build has no analytics and is not indexable (build arg `SITE_NOINDEX=true`).
@@ -138,3 +152,7 @@ messages/
 
 - **HomeStructure**: Traefik proxy network (`proxy`) and reverse proxy config
 - **workflows**: Reusable CI/CD workflows (`922-Studio/workflows`)
+
+## License
+
+The code is released under the [MIT License](LICENSE). Texts, images, CV files and personal content in `messages/` and `public/` remain all rights reserved by Gregor Krykon.
