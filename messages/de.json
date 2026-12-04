@@ -109,10 +109,16 @@
   },
   "testimonials": {
     "heading": "Empfehlungen",
+    "scrollLabel": "Empfehlung von {name}, scrollbar",
     "soenke": {
       "quote": "Was ich an der Zusammenarbeit mit Gregor besonders schätze: Er setzt Ideen sofort um, statt sie endlos zu diskutieren. Sehr schnell entsteht ein funktionierendes Tool oder eine Seite, die anschließend gemeinsam weiterentwickelt und optimiert wird.",
       "name": "Sönke Busch",
       "role": "Inhaber, Lympselon – Krimi Events"
+    },
+    "eva": {
+      "quote": "Wir sind mit der Softwarebetreuung unserer Facharztpraxis rundum begeistert! Der Service ist ausgesprochen kompetent, zuverlässig und kundenorientiert. Bei Fragen oder Problemen wird schnell reagiert und stets eine passende Lösung gefunden.\n\nBesonders hervorzuheben sind die hohe fachliche Kompetenz, die freundliche Kommunikation und das Verständnis für die besonderen Anforderungen und Abläufe im Praxisalltag. Wir fühlen uns von Gregor jederzeit bestens betreut und unterstützt.\n\nEine solche zuverlässige und engagierte Betreuung ist für einen reibungslosen Praxisbetrieb enorm wertvoll. Wir können die Softwarebetreuung uneingeschränkt weiterempfehlen und bedanken uns für die hervorragende Zusammenarbeit!",
+      "name": "Dr. Eva Jordan",
+      "role": "Inhaberin, Hautarztpraxis Dr. Eva Jordan"
     }
   },
   "contact": {
