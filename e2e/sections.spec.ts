@@ -160,3 +160,92 @@ test.describe('Testimonials Section (DE)', () => {
     await expect(page.locator('#testimonials p.font-heading')).toHaveText(['Sönke Busch', 'Dr. Eva Jordan']);
   });
 });
+
+for (const locale of ['en', 'de']) {
+  for (const scheme of ['dark', 'light'] as const) {
+    for (const width of [320, 1440]) {
+      test.describe(`Testimonial scrolling ${locale} ${scheme} ${width}px`, () => {
+        test.use({colorScheme: scheme, viewport: {width, height: 900}});
+
+        test('long quote scrolls, short quote does not', async ({page}) => {
+          await page.addInitScript((theme) => localStorage.setItem('theme', theme), scheme);
+          await page.goto(`/${locale}`);
+          if (scheme === 'dark') await expect(page.locator('html')).toHaveClass(/dark/);
+          else await expect(page.locator('html')).not.toHaveClass(/dark/);
+          const cards = page.locator('#testimonials .rounded-xl');
+          await cards.first().scrollIntoViewIfNeeded();
+          await expect(cards.nth(0).locator('[data-fade]').first()).toBeAttached();
+
+          // short card: no region, no visible fade
+          await expect(cards.nth(0).locator('[role="region"]')).toHaveCount(0);
+          for (const f of await cards.nth(0).locator('[data-fade]').all()) {
+            await expect(f).toHaveCSS('opacity', '0');
+          }
+
+          // long card
+          const region = cards.nth(1).locator('[role="region"]');
+          await expect(region).toHaveCount(1);
+          await expect(region).toHaveAttribute('aria-label', /Eva Jordan/);
+          await expect(region).toHaveAttribute('tabindex', '0');
+          await region.scrollIntoViewIfNeeded();
+          const bottom = cards.nth(1).locator('[data-fade="bottom"]');
+          const top = cards.nth(1).locator('[data-fade="top"]');
+          await expect(bottom).toHaveCSS('opacity', '1');
+          await expect(top).toHaveCSS('opacity', '0');
+
+          const st = () => region.evaluate((e) => e.scrollTop);
+          await region.evaluate((e) => e.scrollTo(0, 0));
+          await expect.poll(st).toBe(0);
+          await expect(top).toHaveCSS('opacity', '0');
+          // Chromium animates keyboard scrolling: wait until it settles before resetting.
+          const settle = async () => {
+            let prev = -1;
+            await expect
+              .poll(async () => {
+                const cur = await st();
+                const stable = cur === prev;
+                prev = cur;
+                return stable;
+              })
+              .toBe(true);
+          };
+          const reset = async () => {
+            await settle();
+            await region.evaluate((e) => e.scrollTo(0, 0));
+          };
+          await region.focus();
+          await page.keyboard.press('ArrowDown');
+          await expect.poll(st).toBeGreaterThan(0);
+          await expect(top).toHaveCSS('opacity', '1');
+          await reset();
+          await expect.poll(st).toBe(0);
+          await page.keyboard.press('PageDown');
+          await expect.poll(st).toBeGreaterThan(0);
+          await reset();
+          await expect.poll(st).toBe(0);
+          await region.hover();
+          await page.mouse.wheel(0, 40);
+          await expect.poll(st).toBeGreaterThan(0);
+
+          await region.evaluate((e) => e.scrollTo(0, e.scrollHeight));
+          await expect(bottom).toHaveCSS('opacity', '0');
+
+          const noOverflow = await page.evaluate(
+            () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+          );
+          expect(noOverflow).toBe(true);
+
+          if (process.env.SHOT_DIR) {
+            await cards.nth(1).screenshot({path: `${process.env.SHOT_DIR}/${locale}-${width}-${scheme}-end.png`});
+            await region.evaluate((e) => {
+              e.scrollTo(0, 0);
+              e.blur();
+            });
+            await expect(top).toHaveCSS('opacity', '0');
+            await page.locator('#testimonials').screenshot({path: `${process.env.SHOT_DIR}/${locale}-${width}-${scheme}-top.png`});
+          }
+        });
+      });
+    }
+  }
+}

@@ -23,4 +23,24 @@ describe('TestimonialsSection', () => {
     expect(imgs[1]).toHaveAttribute('src', '/images/testimonials/eva.webp')
     expect(imgs[1]).toHaveAttribute('alt', 'Dr. Eva Jordan')
   })
+
+  it('renders Eva as three paragraphs with quote marks at the outer ends', () => {
+    render(<TestimonialsSection />)
+    const paras = screen.getAllByRole('blockquote')[1].querySelectorAll('p')
+    expect(paras).toHaveLength(3)
+    expect(paras[0].textContent?.startsWith('\u201C')).toBe(true)
+    expect(paras[2].textContent?.endsWith('\u201D')).toBe(true)
+    expect(paras[1].textContent).toContain('We feel in the best hands with Gregor')
+    expect(screen.getAllByRole('blockquote')[1].textContent).not.toContain('[…]')
+  })
+
+  it('renders the short testimonial as a single paragraph', () => {
+    render(<TestimonialsSection />)
+    expect(screen.getAllByRole('blockquote')[0].querySelectorAll('p')).toHaveLength(1)
+  })
+
+  it('keeps the quote regions non-focusable when nothing overflows', () => {
+    render(<TestimonialsSection />)
+    expect(screen.queryAllByRole('region')).toHaveLength(0)
+  })
 })
