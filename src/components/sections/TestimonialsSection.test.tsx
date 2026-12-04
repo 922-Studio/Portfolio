@@ -43,4 +43,19 @@ describe('TestimonialsSection', () => {
     render(<TestimonialsSection />)
     expect(screen.queryAllByRole('region')).toHaveLength(0)
   })
+
+  it('lays cards out in a one-column to two-column grid', () => {
+    const { container } = render(<TestimonialsSection />)
+    const grid = container.querySelector('#testimonials > div')!
+    expect(grid.className).toContain('grid-cols-1')
+    expect(grid.className).toContain('md:grid-cols-2')
+  })
+
+  it('uses the reduced quote heights and taller bottom fade', () => {
+    const { container } = render(<TestimonialsSection />)
+    const scroller = container.querySelector('[data-scrollable]')!
+    expect(scroller.className).toContain('max-h-[16.2rem]')
+    expect(scroller.className).toContain('sm:max-h-[14.4rem]')
+    expect(container.querySelector('[data-fade="bottom"]')!.className).toContain('h-[70px]')
+  })
 })

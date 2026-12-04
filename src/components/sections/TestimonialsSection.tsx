@@ -42,7 +42,7 @@ function ScrollableQuote({text, label}: {text: string; label: string}) {
   const last = paragraphs.length - 1;
 
   return (
-    <div className="relative">
+    <div className="relative flex-1">
       <div
         ref={ref}
         onScroll={update}
@@ -50,7 +50,7 @@ function ScrollableQuote({text, label}: {text: string; label: string}) {
           ? {tabIndex: 0, role: 'region', 'aria-label': label}
           : {})}
         data-scrollable={overflow ? 'true' : 'false'}
-        className="max-h-72 sm:max-h-64 overflow-y-auto overscroll-contain rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-from"
+        className="max-h-[16.2rem] sm:max-h-[14.4rem] overflow-y-auto overscroll-contain rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-from"
       >
         <blockquote className="space-y-4 text-base leading-relaxed text-text-secondary sm:text-lg">
           {paragraphs.map((para, i) => (
@@ -65,14 +65,14 @@ function ScrollableQuote({text, label}: {text: string; label: string}) {
       <div
         aria-hidden="true"
         data-fade="top"
-        className={`pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-surface to-transparent transition-opacity motion-reduce:transition-none ${
+        className={`pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-surface to-transparent transition-opacity motion-reduce:transition-none ${
           overflow && !atStart ? 'opacity-100' : 'opacity-0'
         }`}
       />
       <div
         aria-hidden="true"
         data-fade="bottom"
-        className={`pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-surface to-transparent transition-opacity motion-reduce:transition-none ${
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-[70px] bg-gradient-to-t from-surface to-transparent transition-opacity motion-reduce:transition-none ${
           overflow && !atEnd ? 'opacity-100' : 'opacity-0'
         }`}
       />
@@ -88,11 +88,11 @@ export function TestimonialsSection() {
       <h2 className="text-center font-heading text-3xl font-bold sm:text-4xl">
         {t('heading')}
       </h2>
-      <div className="mx-auto mt-12 flex max-w-3xl flex-col gap-8">
+      <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-2">
         {TESTIMONIALS.map((item) => (
           <div
             key={item.key}
-            className="rounded-xl border border-border bg-surface p-6 sm:p-8"
+            className="flex flex-col rounded-xl border border-border bg-surface p-6 sm:p-8"
           >
             <ScrollableQuote
               text={t(`${item.key}.quote`)}
