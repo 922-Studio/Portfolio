@@ -30,7 +30,7 @@ describe('TestimonialsSection', () => {
     expect(paras).toHaveLength(3)
     expect(paras[0].textContent?.startsWith('\u201C')).toBe(true)
     expect(paras[2].textContent?.endsWith('\u201D')).toBe(true)
-    expect(paras[1].textContent).toContain('We feel in the best hands with Gregor')
+    expect(paras[1].textContent).toContain('We feel very well looked after and supported by Gregor')
     expect(screen.getAllByRole('blockquote')[1].textContent).not.toContain('[…]')
   })
 
