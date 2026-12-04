@@ -163,7 +163,7 @@ test.describe('Testimonials Section (DE)', () => {
 
 for (const locale of ['en', 'de']) {
   for (const scheme of ['dark', 'light'] as const) {
-    for (const width of [320, 1440]) {
+    for (const width of [320, 768, 1440]) {
       test.describe(`Testimonial scrolling ${locale} ${scheme} ${width}px`, () => {
         test.use({colorScheme: scheme, viewport: {width, height: 900}});
 
@@ -176,10 +176,24 @@ for (const locale of ['en', 'de']) {
           await cards.first().scrollIntoViewIfNeeded();
           await expect(cards.nth(0).locator('[data-fade]').first()).toBeAttached();
 
+          const boxes = await Promise.all([0, 1].map((i) => cards.nth(i).boundingBox()));
+          const [b0, b1] = boxes as {x: number; y: number; width: number; height: number}[];
+          if (width >= 768) {
+            expect(Math.abs(b0.y - b1.y)).toBeLessThanOrEqual(1);
+            expect(b1.x).toBeGreaterThan(b0.x + b0.width - 1);
+            expect(Math.abs(b0.height - b1.height)).toBeLessThanOrEqual(2);
+          } else {
+            expect(b1.y).toBeGreaterThan(b0.y + b0.height - 1);
+            expect(Math.abs(b0.x - b1.x)).toBeLessThanOrEqual(1);
+          }
+
           // short card: no region, no visible fade
-          await expect(cards.nth(0).locator('[role="region"]')).toHaveCount(0);
-          for (const f of await cards.nth(0).locator('[data-fade]').all()) {
-            await expect(f).toHaveCSS('opacity', '0');
+          // At 768 the cards are only ~296 px wide inside, so his German text may overflow and legitimately scroll.
+          if (width !== 768) {
+            await expect(cards.nth(0).locator('[role="region"]')).toHaveCount(0);
+            for (const f of await cards.nth(0).locator('[data-fade]').all()) {
+              await expect(f).toHaveCSS('opacity', '0');
+            }
           }
 
           // long card
@@ -192,6 +206,10 @@ for (const locale of ['en', 'de']) {
           const top = cards.nth(1).locator('[data-fade="top"]');
           await expect(bottom).toHaveCSS('opacity', '1');
           await expect(top).toHaveCSS('opacity', '0');
+          const fadeH = await bottom.evaluate((e) => e.getBoundingClientRect().height);
+          expect(Math.round(fadeH)).toBe(70);
+          const maxH = await region.evaluate((e) => parseFloat(getComputedStyle(e).maxHeight));
+          expect(maxH).toBe(width >= 640 ? 230.4 : 259.2);
 
           const st = () => region.evaluate((e) => e.scrollTop);
           await region.evaluate((e) => e.scrollTo(0, 0));
