@@ -8,6 +8,10 @@ const TESTIMONIALS = [
     key: 'soenke',
     image: '/images/testimonials/soenke.webp',
   },
+  {
+    key: 'eva',
+    image: '/images/testimonials/eva.webp',
+  },
 ];
 
 export function TestimonialsSection() {

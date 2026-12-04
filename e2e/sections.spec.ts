@@ -116,31 +116,35 @@ test.describe('Testimonials Section', () => {
     await expect(heading).toBeVisible();
   });
 
-  test('testimonial quote is visible', async ({page}) => {
-    const quote = page.locator('#testimonials blockquote');
-    await quote.scrollIntoViewIfNeeded();
-    await expect(quote).toBeVisible();
+  test('both testimonial quotes are visible', async ({page}) => {
+    const quotes = page.locator('#testimonials blockquote');
+    await quotes.first().scrollIntoViewIfNeeded();
+    await expect(quotes).toHaveCount(2);
+    await expect(quotes.nth(0)).toBeVisible();
+    await expect(quotes.nth(1)).toBeVisible();
   });
 
-  test('testimonial author name is visible', async ({page}) => {
-    const section = page.locator('#testimonials');
-    await section.scrollIntoViewIfNeeded();
-    await expect(section.locator('p.font-heading')).toBeVisible();
+  test('testimonial author names are visible', async ({page}) => {
+    const names = page.locator('#testimonials p.font-heading');
+    await names.first().scrollIntoViewIfNeeded();
+    await expect(names).toHaveText(['Sönke Busch', 'Dr. Eva Jordan']);
   });
 
-  test('testimonial author role is visible', async ({page}) => {
-    const section = page.locator('#testimonials');
-    await section.scrollIntoViewIfNeeded();
-    // Author role is a second <p> inside the author info block
-    const role = section.locator('.text-sm.text-text-secondary').first();
-    await expect(role).toBeVisible();
+  test('testimonial author roles are visible', async ({page}) => {
+    const roles = page.locator('#testimonials .text-sm.text-text-secondary');
+    await roles.first().scrollIntoViewIfNeeded();
+    await expect(roles).toHaveCount(2);
+    await expect(roles.nth(0)).toBeVisible();
+    await expect(roles.nth(1)).toBeVisible();
   });
 
-  test('testimonial author avatar is rendered', async ({page}) => {
-    const section = page.locator('#testimonials');
-    await section.scrollIntoViewIfNeeded();
-    const avatar = section.locator('img').first();
-    await expect(avatar).toBeVisible();
+  test('both testimonial avatars are rendered', async ({page}) => {
+    const cards = page.locator('#testimonials .rounded-xl');
+    await cards.first().scrollIntoViewIfNeeded();
+    await expect(cards).toHaveCount(2);
+    await expect(cards.nth(0).locator('img')).toBeVisible();
+    await expect(cards.nth(1).locator('img')).toBeVisible();
+    await expect(cards.nth(1).locator('img')).toHaveAttribute('alt', 'Dr. Eva Jordan');
   });
 });
 
@@ -148,5 +152,11 @@ test.describe('Testimonials Section (DE)', () => {
   test('section heading is visible in German', async ({page}) => {
     await page.goto('/de');
     await expect(page.locator('#testimonials h2')).toBeVisible();
+  });
+
+  test('both testimonial cards are rendered in German', async ({page}) => {
+    await page.goto('/de');
+    await expect(page.locator('#testimonials blockquote')).toHaveCount(2);
+    await expect(page.locator('#testimonials p.font-heading')).toHaveText(['Sönke Busch', 'Dr. Eva Jordan']);
   });
 });
