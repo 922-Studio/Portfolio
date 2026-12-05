@@ -358,23 +358,23 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Left arrow */}
-        <button
-          onClick={goPrev}
-          aria-label="Previous project"
-          className="absolute left-0 sm:-left-14 top-1/2 z-10 -translate-y-1/2 rounded-full border border-border bg-surface/80 sm:bg-surface/40 p-2 opacity-70 sm:opacity-50 backdrop-blur-sm transition hover:bg-surface/70 hover:opacity-100"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-
-        {/* Right arrow */}
-        <button
-          onClick={goNext}
-          aria-label="Next project"
-          className="absolute right-0 sm:-right-14 top-1/2 z-10 -translate-y-1/2 rounded-full border border-border bg-surface/80 sm:bg-surface/40 p-2 opacity-70 sm:opacity-50 backdrop-blur-sm transition hover:bg-surface/70 hover:opacity-100"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
+        {/* Arrows: beside the carousel on sm+, below it on mobile so they never cover card text. */}
+        <div className="mt-4 flex justify-center gap-4 sm:contents">
+          <button
+            onClick={goPrev}
+            aria-label="Previous project"
+            className="rounded-full border border-border bg-surface/80 p-2 opacity-70 backdrop-blur-sm transition hover:bg-surface/70 hover:opacity-100 sm:absolute sm:-left-14 sm:top-1/2 sm:z-10 sm:-translate-y-1/2 sm:bg-surface/40 sm:opacity-50 "
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            onClick={goNext}
+            aria-label="Next project"
+            className="rounded-full border border-border bg-surface/80 p-2 opacity-70 backdrop-blur-sm transition hover:bg-surface/70 hover:opacity-100 sm:absolute sm:-right-14 sm:top-1/2 sm:z-10 sm:-translate-y-1/2 sm:bg-surface/40 sm:opacity-50 "
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
       </div>
     </section>
   );
