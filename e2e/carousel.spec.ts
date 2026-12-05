@@ -112,7 +112,6 @@ test.describe('Projects autoscroll', () => {
 
     await page.locator('#projects button[aria-label="Next project"]').click();
     await page.mouse.move(0, 0);
-    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await page.waitForTimeout(700); // arrow transition done
     const afterClick = await pos();
     await page.waitForTimeout(4000); // inside the 5 s quiet period (a 4 s step would have fired)

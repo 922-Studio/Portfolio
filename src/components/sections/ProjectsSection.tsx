@@ -152,6 +152,14 @@ const AUTOSCROLL_MS = 4000; // idle time between automatic steps
 /** Autoscroll stays off this long after the LAST manual input (wheel, touch, drag, arrow, key, focus). */
 export const AUTOSCROLL_RESUME_MS = 5000;
 
+function isKeyboardFocus(el: Element) {
+  try {
+    return el.matches(':focus-visible');
+  } catch {
+    return true; // no :focus-visible support: treat as keyboard focus (safe: pauses)
+  }
+}
+
 function CardBody({project, title, desc, imageAlt, agentBuiltLabel}: {project: Project; title: string; desc: string; imageAlt: string; agentBuiltLabel: string}) {
   const Icon = project.icon;
   const inner = (
@@ -323,8 +331,9 @@ export function ProjectsSection() {
       id="projects"
       className="px-6 py-20 sm:px-20"
       onKeyDown={markManual}
-      onFocus={() => {
-        setFocused(true);
+      onFocus={(e) => {
+        // Only keyboard focus holds the pause: a mouse click also focuses the arrow or link and would never release it
+        if (isKeyboardFocus(e.target)) setFocused(true);
         markManual();
       }}
       onBlur={() => {

@@ -29,7 +29,7 @@
   <rect class="n" x="14" y="150" width="176" height="40" rx="9"/><text class="l" x="102" y="168">Loop contracts</text><text class="s" x="102" y="182">stop hook until checks pass</text>
   <rect class="n" x="214" y="150" width="90" height="40" rx="9"/><text class="l" x="259" y="174">Reviewer</text>
   <rect class="n" x="324" y="150" width="62" height="40" rx="9"/><text class="l" x="355" y="174">Judge</text>
-  <path class="e" d="M286 123V148"/><path class="e" d="M304 170H322"/><path class="e" d="M190 170H212"/>
+  <path class="e" d="M286 123V148"/><path class="e" d="M304 170H322"/><path class="d" d="M190 170H212"/>
   <!-- footer -->
   <rect x="80" y="199" width="240" height="20" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/><text class="s" x="200" y="213" style="fill:#e5e5e5">Runs on Coder workspace + Mac</text>
 </svg>

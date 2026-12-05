@@ -142,13 +142,21 @@ describe('ProjectsSection autoscroll', () => {
   const pos = () => track().style.transform
   const tick = (ms: number) => act(() => { vi.advanceTimersByTime(ms) })
 
+  // jsdom has no real :focus-visible: stub it to tell keyboard focus from mouse-click focus
+  const keyboardFocus = (visible: boolean) => {
+    const link = screen.getAllByRole('link', { name: 'React' })[0]
+    vi.spyOn(link, 'matches').mockImplementation((q: string) => (q === ':focus-visible' ? visible : false))
+    fireEvent.focus(link)
+    return link
+  }
+
   const inputs: Record<string, () => void> = {
     wheel: () => fireEvent.wheel(document.querySelector('#projects .overflow-hidden')!),
     touch: () => fireEvent.touchStart(track(), { touches: [{ clientX: 100 }] }),
     drag: () => fireEvent.pointerDown(document.querySelector('#projects .overflow-hidden')!),
     arrow: () => fireEvent.click(screen.getByRole('button', { name: 'Next project' })),
     keyboard: () => fireEvent.keyDown(document.querySelector('#projects')!, { key: 'ArrowRight' }),
-    focus: () => fireEvent.focus(screen.getAllByRole('link', { name: 'React' })[0]),
+    focus: () => keyboardFocus(true),
   }
 
   it('uses a 5 s quiet period', () => {
@@ -180,10 +188,23 @@ describe('ProjectsSection autoscroll', () => {
 
   it('stays paused while focus is inside, past the quiet period', () => {
     render(<ProjectsSection />)
-    fireEvent.focus(screen.getAllByRole('link', { name: 'React' })[0])
+    keyboardFocus(true)
     const p = pos()
     tick(AUTOSCROLL_RESUME_MS + 8000)
     expect(pos()).toBe(p)
+  })
+
+  it('resumes after a mouse click that leaves an element focused', () => {
+    render(<ProjectsSection />)
+    keyboardFocus(false) // click focus: not :focus-visible, no blur follows
+    const p = pos()
+    tick(AUTOSCROLL_RESUME_MS - 1)
+    expect(pos()).toBe(p)
+    tick(1)
+    tick(3999)
+    expect(pos()).toBe(p)
+    tick(1)
+    expect(pos()).not.toBe(p)
   })
 
   it('restarts the quiet period on every new input', () => {
