@@ -97,3 +97,26 @@ test.describe('Projects card diagrams', () => {
     });
   }
 });
+
+test.describe('Projects autoscroll', () => {
+  test('advances when idle, pauses 5 s after an arrow click, then resumes', async ({page}) => {
+    await page.emulateMedia({reducedMotion: 'no-preference'});
+    await page.goto('/en');
+    const track = page.locator('#projects .flex.gap-6');
+    const pos = () => track.evaluate((el) => (el as HTMLElement).style.transform);
+    await page.locator('#projects').scrollIntoViewIfNeeded();
+    await page.mouse.move(0, 0);
+
+    const idle = await pos();
+    await expect.poll(pos, {timeout: 8000}).not.toBe(idle);
+
+    await page.locator('#projects button[aria-label="Next project"]').click();
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.waitForTimeout(700); // arrow transition done
+    const afterClick = await pos();
+    await page.waitForTimeout(4000); // inside the 5 s quiet period (a 4 s step would have fired)
+    expect(await pos()).toBe(afterClick);
+    await expect.poll(pos, {timeout: 9000}).not.toBe(afterClick);
+  });
+});
