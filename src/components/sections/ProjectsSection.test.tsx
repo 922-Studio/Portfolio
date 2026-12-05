@@ -116,4 +116,23 @@ describe('ProjectsSection', () => {
       .filter((el) => el.getAttribute('rel') === 'noopener noreferrer')
     expect(liveLinks.length).toBeGreaterThan(0)
   })
+
+  it('shows diagram images with their own alt text on the harness, homelab and workflows cards', () => {
+    render(<ProjectsSection />)
+    for (const [file, alt] of [
+      ['diagram-orchestrator.svg', /^Diagram: Gregor talks to the head/],
+      ['diagram-homelab.svg', /^Diagram: visitors reach the app host/],
+      ['diagram-workflows.svg', /^Diagram: project repos call/],
+    ] as const) {
+      const imgs = screen.getAllByAltText(alt)
+      expect(imgs).toHaveLength(3)
+      expect(imgs[0].getAttribute('src')).toContain(file)
+    }
+  })
+
+  it('keeps the medical practice card without an image', () => {
+    render(<ProjectsSection />)
+    const card = screen.getAllByText('Part-time job: IT and tomedo at a medical practice')[0].closest('div.flex-col')!
+    expect(card.querySelector('img')).toBeNull()
+  })
 })

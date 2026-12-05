@@ -70,3 +70,30 @@ test.describe('Projects Carousel', () => {
     expect(count).toBeGreaterThan(0);
   });
 });
+
+test.describe('Projects card diagrams', () => {
+  for (const [lang, alt] of [
+    ['en', 'Diagram: '],
+    ['de', 'Diagramm: '],
+  ] as const) {
+    test(`diagram images load with ${lang} alt text and card aspect ratio`, async ({page}) => {
+      await page.goto(`/${lang}`);
+      const imgs = page.locator(`#projects img[alt^="${alt}"]`);
+      await expect(imgs).toHaveCount(9); // 3 diagrams x 3 carousel copies
+      const data = await imgs.evaluateAll((els) =>
+        els.slice(0, 3).map((el) => {
+          const img = el as HTMLImageElement;
+          const box = img.parentElement!.getBoundingClientRect();
+          return {src: img.getAttribute('src')!, ratio: box.width / box.height};
+        }),
+      );
+      for (const d of data) {
+        expect(d.src).toMatch(/diagram-(orchestrator|homelab|workflows)\.svg$/);
+        const res = await page.request.get(d.src); // lazy images off-screen: assert the file itself is served
+        expect(res.status()).toBe(200);
+        expect(res.headers()['content-type']).toContain('image/svg+xml');
+        expect(d.ratio).toBeCloseTo(16 / 9, 1);
+      }
+    });
+  }
+});

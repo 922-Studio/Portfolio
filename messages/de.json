@@ -64,7 +64,8 @@
     "agent_built": "Mit Claude Code gebaut",
     "agent_harness": {
       "title": "Eigene Agent-Harness (orchestrator) für Claude Code",
-      "desc": "Viele meiner Projekte setze ich mit Claude Code um: Ich schreibe die Pläne, Sub-Agenten setzen sie um. Ein Loop-Contract mit Stop-Hook lässt den Agenten weiterarbeiten, bis die Checks grün sind, und ein unabhängiger LLM-Judge prüft das Ergebnis. Ein Schritt gilt bei mir erst als fertig, wenn Tests und Review durch sind. Diesen Harness entwickle ich selbstständig Stück für Stück weiter, um neue Innovationen einzubinden und die besten Methoden zu verwenden."
+      "desc": "Viele meiner Projekte setze ich mit Claude Code um: Ich schreibe die Pläne, Sub-Agenten setzen sie um. Ein Loop-Contract mit Stop-Hook lässt den Agenten weiterarbeiten, bis die Checks grün sind, und ein unabhängiger LLM-Judge prüft das Ergebnis. Ein Schritt gilt bei mir erst als fertig, wenn Tests und Review durch sind. Diesen Harness entwickle ich selbstständig Stück für Stück weiter, um neue Innovationen einzubinden und die besten Methoden zu verwenden.",
+      "image_alt": "Diagramm: Gregor spricht mit dem Head, der jede Anfrage an eine von sieben Department-Leads weitergibt; diese übergeben die Arbeit an Executors, die in einem Worktree bauen und einen Pull Request öffnen. Reviewer und Judge prüfen das Ergebnis, Loop-Contracts halten die Arbeit am Laufen, bis die Checks grün sind, und Wissensdatenbank und Decision-Hub unterstützen den Ablauf. Alles läuft auf einem Coder-Workspace und einem Mac."
     },
     "nodewar": {
       "title": "Nodewar – Browser-Idle-Game",
@@ -72,11 +73,13 @@
     },
     "homelab": {
       "title": "Mein Homelab",
-      "desc": "Ich betreibe fünf eigene Server, auf denen meine Projekte laufen. Traefik übernimmt das Routing, Zugriffe aus dem Internet laufen über Cloudflare Tunnel und Access, und Tailscale verbindet meine eigenen Geräte. Deployt wird über eigene GitHub-Actions-Runner, und mit Prometheus und Grafana behalte ich den Überblick. Dabei habe ich viel über Netzwerke, Docker und Monitoring gelernt, oft auch aus Fehlern."
+      "desc": "Ich betreibe fünf eigene Server, auf denen meine Projekte laufen. Traefik übernimmt das Routing, Zugriffe aus dem Internet laufen über Cloudflare Tunnel und Access, und Tailscale verbindet meine eigenen Geräte. Deployt wird über eigene GitHub-Actions-Runner, und mit Prometheus und Grafana behalte ich den Überblick. Dabei habe ich viel über Netzwerke, Docker und Monitoring gelernt, oft auch aus Fehlern.",
+      "image_alt": "Diagramm: Besucher erreichen den App-Host über Cloudflare Tunnel und Access sowie Traefik. Fünf Server sind per Tailscale verbunden: der Produktions-App-Host mit Registry, Monitoring und Backups, CI/CD-Runner, die darauf deployen, ein freier Worker und zwei weitere Server."
     },
     "workflows": {
       "title": "Wiederverwendbare CI/CD-Workflows",
-      "desc": "Statt in jedem Projekt eine eigene Pipeline zu pflegen, nutzen alle meine Repos Shared Workflows, um pflegeleichter zu sein und neue Projekte leichter aufbauen zu können. Das Repo ist öffentlich auf GitHub."
+      "desc": "Statt in jedem Projekt eine eigene Pipeline zu pflegen, nutzen alle meine Repos Shared Workflows, um pflegeleichter zu sein und neue Projekte leichter aufbauen zu können. Das Repo ist öffentlich auf GitHub.",
+      "image_alt": "Diagramm: Projekt-Repos rufen ein öffentliches Repository mit wiederverwendbaren Workflows auf (Versionierung, Lint und Tests, E2E-Tests, Build, Deploy, Smoke-Test, PR-Vorschau, Benachrichtigungen), die auf selbst gehosteten Runnern laufen."
     },
     "home_ecosystem": {
       "title": "Mein Dashboard",

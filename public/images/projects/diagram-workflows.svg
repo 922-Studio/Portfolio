@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1022"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>
+    <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#22d3ee"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#f5f5f5;text-anchor:middle}
+    .n{fill:#1a1a2e;stroke:#818cf8;stroke-width:1.5}
+    .h{fill:#1e1b4b;stroke:#22d3ee;stroke-width:1.5}
+    .l{font-size:13px;font-weight:600}
+    .s{font-size:10px;fill:#a3a3a3}
+    .e{stroke:#22d3ee;stroke-width:1.5;fill:none;marker-end:url(#ar)}
+    .d{stroke:#818cf8;stroke-width:1.2;stroke-dasharray:4 3;fill:none}
+  </style>
+  <rect width="400" height="225" fill="url(#bg)"/>
+  <title>Shared CI/CD workflows used by all project repos</title>
+  <rect class="n" x="14" y="14" width="110" height="44" rx="9"/><text class="l" x="69" y="33">Project repos</text><text class="s" x="69" y="48">call workflows</text>
+  <rect class="h" x="154" y="14" width="232" height="44" rx="9"/><text class="l" x="270" y="33">Reusable workflows</text><text class="s" x="270" y="48">one public repo</text>
+  <path class="e" d="M124 36H152"/>
+  <g class="l">
+  <rect class="n" x="14" y="84" width="88" height="36" rx="8"/><text x="58" y="107">Versioning</text>
+  <rect class="n" x="110" y="84" width="88" height="36" rx="8"/><text x="154" y="107">Lint, tests</text>
+  <rect class="n" x="206" y="84" width="88" height="36" rx="8"/><text x="250" y="107">E2E tests</text>
+  <rect class="n" x="302" y="84" width="84" height="36" rx="8"/><text x="344" y="107">Build</text>
+  <rect class="n" x="14" y="130" width="88" height="36" rx="8"/><text x="58" y="153">Deploy</text>
+  <rect class="n" x="110" y="130" width="88" height="36" rx="8"/><text x="154" y="153">Smoke test</text>
+  <rect class="n" x="206" y="130" width="88" height="36" rx="8"/><text x="250" y="153">PR preview</text>
+  <rect class="n" x="302" y="130" width="84" height="36" rx="8"/><text x="344" y="153">Notify</text>
+  </g>
+  <path class="e" d="M270 58V80"/>
+  <rect x="60" y="184" width="280" height="26" rx="13" fill="#1e1b4b" stroke="#22d3ee" stroke-width="1.2"/><text class="s" x="200" y="201" style="fill:#e5e5e5;font-size:12px">Run on self-hosted runners</text>
+</svg>

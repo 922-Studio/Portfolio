@@ -52,6 +52,8 @@ type Project = {
   key: string;
   tags: string[];
   image?: string;
+  /** The image is a diagram: alt text comes from `projects.<key>.image_alt` and the SVG is served as is. */
+  diagram?: boolean;
   icon?: LucideIcon;
   liveUrl?: string;
   repoUrl?: string;
@@ -65,12 +67,16 @@ const PROJECTS: Project[] = [
   {
     key: 'agent_harness',
     icon: Bot,
+    image: '/images/projects/diagram-orchestrator.svg',
+    diagram: true,
     tags: ['Claude Code', 'Python', 'MCP'],
     agentBuilt: true,
   },
   {
     key: 'homelab',
     icon: Container,
+    image: '/images/projects/diagram-homelab.svg',
+    diagram: true,
     tags: ['Docker', 'Traefik', 'Cloudflare', 'Tailscale', 'Prometheus', 'Grafana'],
     agentBuilt: true,
   },
@@ -85,6 +91,8 @@ const PROJECTS: Project[] = [
   {
     key: 'workflows',
     icon: GitMerge,
+    image: '/images/projects/diagram-workflows.svg',
+    diagram: true,
     tags: ['GitHub Actions', 'Python', 'Gemini', 'MCP'],
     repoUrl: 'https://github.com/922-Studio/workflows',
     agentBuilt: true,
@@ -141,13 +149,13 @@ const CARD_WIDTH_SM = 280; // mobile
 const CARD_WIDTH_LG = 320; // sm+
 const GAP = 24; // gap-6
 
-function CardBody({project, title, desc, agentBuiltLabel}: {project: Project; title: string; desc: string; agentBuiltLabel: string}) {
+function CardBody({project, title, desc, imageAlt, agentBuiltLabel}: {project: Project; title: string; desc: string; imageAlt: string; agentBuiltLabel: string}) {
   const Icon = project.icon;
   const inner = (
     <>
       <div className="relative aspect-video bg-surface-hover">
         {project.image ? (
-          <Image src={project.image} alt={title} fill sizes="(min-width: 640px) 320px, 280px" className="object-cover" />
+          <Image src={project.image} alt={project.diagram ? imageAlt : title} fill sizes="(min-width: 640px) 320px, 280px" className="object-cover" unoptimized={project.diagram} />
         ) : (
           Icon && (
             <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-accent-from/20 to-accent-to/20 text-accent-from">
@@ -301,6 +309,7 @@ export function ProjectsSection() {
                   project={project}
                   title={t(`${project.key}.title`)}
                   desc={t(`${project.key}.desc`)}
+                  imageAlt={project.diagram ? t(`${project.key}.image_alt`) : ''}
                   agentBuiltLabel={t('agent_built')}
                 />
                 {/* Links row */}
