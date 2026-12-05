@@ -42,8 +42,9 @@ describe('StackSection', () => {
     render(<StackSection />)
     for (const label of [
       'Traefik',
-      'Cloudflare Tunnel',
-      'Cloudflare Access',
+      'Cloudflare',
+      'DigitalOcean',
+      'Google Cloud',
       'Tailscale',
       'Docker Compose',
       'Self-hosted Runners',

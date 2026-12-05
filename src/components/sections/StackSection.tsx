@@ -17,13 +17,15 @@ import {
   SiFastapi,
   SiTypescript,
   SiCloudflare,
+  SiDigitalocean,
+  SiGooglecloud,
   SiTailscale,
   SiTraefikproxy,
   SiReact,
   SiFlutter,
   SiPostgresql,
 } from 'react-icons/si';
-import {LuDatabaseBackup, LuFactory, LuLayers, LuMessageSquareCode, LuRepeat, LuServer, LuShieldCheck, LuWorkflow} from 'react-icons/lu';
+import {LuDatabaseBackup, LuFactory, LuLayers, LuMessageSquareCode, LuRepeat, LuServer, LuWorkflow} from 'react-icons/lu';
 import {useTranslations} from 'next-intl';
 import type {IconType} from 'react-icons';
 
@@ -51,8 +53,9 @@ const CATEGORIES: {key: string; items: StackItem[]}[] = [
     key: 'infra',
     items: [
       {Icon: SiTraefikproxy,   label: 'Traefik',             color: '#24A1C1', docUrl: 'https://doc.traefik.io/traefik/'},
-      {Icon: SiCloudflare,     label: 'Cloudflare Tunnel',   color: '#F38020', docUrl: 'https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/'},
-      {Icon: LuShieldCheck,    label: 'Cloudflare Access',   color: '#F38020', docUrl: 'https://developers.cloudflare.com/cloudflare-one/policies/access/'},
+      {Icon: SiCloudflare,     label: 'Cloudflare',          color: '#F38020', docUrl: 'https://developers.cloudflare.com'},
+      {Icon: SiDigitalocean,   label: 'DigitalOcean',        color: '#0080FF', docUrl: 'https://docs.digitalocean.com'},
+      {Icon: SiGooglecloud,    label: 'Google Cloud',        color: '#4285F4', docUrl: 'https://cloud.google.com/docs'},
       {Icon: SiTailscale,      label: 'Tailscale',           color: 'currentColor', docUrl: 'https://tailscale.com/kb'},
       {Icon: SiDocker,         label: 'Docker Compose',      color: '#2496ED', docUrl: 'https://docs.docker.com/compose/'},
       {Icon: LuServer,         label: 'Self-hosted Runners', color: '#2088FF', docUrl: 'https://docs.github.com/en/actions/concepts/runners/self-hosted-runners'},
