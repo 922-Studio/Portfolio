@@ -110,6 +110,10 @@
   "testimonials": {
     "heading": "Testimonials",
     "scrollLabel": "Testimonial from {name}, scrollable",
+    "carouselLabel": "Testimonials carousel",
+    "slideLabel": "{current} of {total}",
+    "previous": "Previous testimonial",
+    "next": "Next testimonial",
     "soenke": {
       "quote": "What I especially appreciate about working with Gregor: he turns ideas into reality right away instead of debating them endlessly. Very quickly you get a working tool or site that is then refined and optimised together.",
       "name": "Sönke Busch",

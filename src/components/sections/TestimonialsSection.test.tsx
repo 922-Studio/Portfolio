@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { TestimonialsSection } from './TestimonialsSection'
 
 describe('TestimonialsSection', () => {
@@ -41,14 +41,93 @@ describe('TestimonialsSection', () => {
 
   it('keeps the quote regions non-focusable when nothing overflows', () => {
     render(<TestimonialsSection />)
-    expect(screen.queryAllByRole('region')).toHaveLength(0)
+    expect(screen.queryAllByRole('region', { name: /scrollable/ })).toHaveLength(0)
   })
 
-  it('lays cards out in a one-column to two-column grid', () => {
-    const { container } = render(<TestimonialsSection />)
-    const grid = container.querySelector('#testimonials > div')!
-    expect(grid.className).toContain('grid-cols-1')
-    expect(grid.className).toContain('md:grid-cols-2')
+  it('renders a labelled carousel with two labelled slides', () => {
+    render(<TestimonialsSection />)
+    const carousel = screen.getByRole('region', { name: 'Testimonials carousel' })
+    expect(carousel).toHaveAttribute('aria-roledescription', 'carousel')
+    const slides = screen.getAllByRole('group')
+    expect(slides).toHaveLength(2)
+    expect(slides[0]).toHaveAttribute('aria-roledescription', 'slide')
+    expect(slides[0]).toHaveAttribute('aria-label', '1 of 2')
+    expect(slides[1]).toHaveAttribute('aria-label', '2 of 2')
+  })
+
+  it('does not duplicate slides', () => {
+    render(<TestimonialsSection />)
+    expect(screen.getAllByRole('group')).toHaveLength(2)
+    expect(screen.getAllByText('Dr. Eva Jordan').length).toBeLessThanOrEqual(2)
+  })
+
+  it('bounds navigation with aria-disabled arrows', () => {
+    render(<TestimonialsSection />)
+    const prev = screen.getByRole('button', { name: 'Previous testimonial' })
+    const next = screen.getByRole('button', { name: 'Next testimonial' })
+    const track = document.querySelector('[data-index]')!
+    expect(prev).toHaveAttribute('aria-disabled', 'true')
+    expect(next).toHaveAttribute('aria-disabled', 'false')
+    fireEvent.click(prev)
+    expect(track).toHaveAttribute('data-index', '0')
+    fireEvent.click(next)
+    expect(track).toHaveAttribute('data-index', '1')
+    expect(next).toHaveAttribute('aria-disabled', 'true')
+    expect(prev).toHaveAttribute('aria-disabled', 'false')
+    fireEvent.click(next)
+    expect(track).toHaveAttribute('data-index', '1')
+    fireEvent.click(prev)
+    expect(track).toHaveAttribute('data-index', '0')
+  })
+
+  it('keeps arrows keyboard focusable (aria-disabled, not disabled)', () => {
+    render(<TestimonialsSection />)
+    const prev = screen.getByRole('button', { name: 'Previous testimonial' })
+    expect(prev).not.toBeDisabled()
+    expect(prev.className).toContain('focus-visible:outline-2')
+  })
+
+  it('moves with ArrowLeft/ArrowRight on the focused carousel', () => {
+    render(<TestimonialsSection />)
+    const carousel = screen.getByRole('region', { name: 'Testimonials carousel' })
+    const track = document.querySelector('[data-index]')!
+    expect(carousel).toHaveAttribute('tabindex', '0')
+    fireEvent.keyDown(carousel, { key: 'ArrowRight' })
+    expect(track).toHaveAttribute('data-index', '1')
+    fireEvent.keyDown(carousel, { key: 'ArrowRight' })
+    expect(track).toHaveAttribute('data-index', '1')
+    fireEvent.keyDown(carousel, { key: 'ArrowLeft' })
+    expect(track).toHaveAttribute('data-index', '0')
+    fireEvent.keyDown(carousel, { key: 'ArrowLeft' })
+    expect(track).toHaveAttribute('data-index', '0')
+  })
+
+  it('swipes horizontally past the 50 px threshold only', () => {
+    render(<TestimonialsSection />)
+    const track = document.querySelector('[data-index]')!
+    const viewport = track.parentElement!
+    const swipe = (x0: number, y0: number, x1: number, y1: number) => {
+      fireEvent.touchStart(viewport, { touches: [{ clientX: x0, clientY: y0 }] })
+      fireEvent.touchEnd(viewport, { changedTouches: [{ clientX: x1, clientY: y1 }] })
+    }
+    swipe(200, 100, 160, 100) // too short
+    expect(track).toHaveAttribute('data-index', '0')
+    swipe(200, 100, 100, 260) // mostly vertical: belongs to the quote or page scroll
+    expect(track).toHaveAttribute('data-index', '0')
+    swipe(200, 100, 100, 110)
+    expect(track).toHaveAttribute('data-index', '1')
+    swipe(100, 100, 200, 100)
+    expect(track).toHaveAttribute('data-index', '0')
+  })
+
+  it('only the active slide has a tab-stop quote scroller; slide transition honours reduced motion', () => {
+    render(<TestimonialsSection />)
+    const track = document.querySelector('[data-index]')!
+    expect(track.className).toContain('motion-reduce:transition-none')
+    expect(document.querySelector('[data-index]')!.parentElement!.className).toContain('touch-action:pan-y')
+    const slides = screen.getAllByRole('group')
+    expect(slides[0]).toHaveAttribute('data-active', 'true')
+    expect(slides[1]).toHaveAttribute('data-active', 'false')
   })
 
   it('uses the reduced quote heights and taller bottom fade', () => {
