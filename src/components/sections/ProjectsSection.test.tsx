@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
-import { ProjectsSection } from './ProjectsSection'
+import { render, screen, fireEvent, act } from '@testing-library/react'
+import { ProjectsSection, AUTOSCROLL_RESUME_MS } from './ProjectsSection'
 
 // Prevent auto-advance timer from firing during tests
 vi.useFakeTimers()
@@ -115,5 +115,121 @@ describe('ProjectsSection', () => {
       .getAllByRole('link')
       .filter((el) => el.getAttribute('rel') === 'noopener noreferrer')
     expect(liveLinks.length).toBeGreaterThan(0)
+  })
+
+  it('shows diagram images with their own alt text on the harness, homelab and workflows cards', () => {
+    render(<ProjectsSection />)
+    for (const [file, alt] of [
+      ['diagram-orchestrator.svg', /^Diagram: Gregor talks to the head/],
+      ['diagram-homelab.svg', /^Diagram: visitors reach the app host/],
+      ['diagram-workflows.svg', /^Diagram: project repos call/],
+    ] as const) {
+      const imgs = screen.getAllByAltText(alt)
+      expect(imgs).toHaveLength(3)
+      expect(imgs[0].getAttribute('src')).toContain(file)
+    }
+  })
+
+  it('keeps the medical practice card without an image', () => {
+    render(<ProjectsSection />)
+    const card = screen.getAllByText('Part-time job: IT and tomedo at a medical practice')[0].closest('div.flex-col')!
+    expect(card.querySelector('img')).toBeNull()
+  })
+})
+
+describe('ProjectsSection autoscroll', () => {
+  const track = () => document.querySelector('#projects .flex.gap-6') as HTMLElement
+  const pos = () => track().style.transform
+  const tick = (ms: number) => act(() => { vi.advanceTimersByTime(ms) })
+
+  // jsdom has no real :focus-visible: stub it to tell keyboard focus from mouse-click focus
+  const keyboardFocus = (visible: boolean) => {
+    const link = screen.getAllByRole('link', { name: 'React' })[0]
+    vi.spyOn(link, 'matches').mockImplementation((q: string) => (q === ':focus-visible' ? visible : false))
+    fireEvent.focus(link)
+    return link
+  }
+
+  const inputs: Record<string, () => void> = {
+    wheel: () => fireEvent.wheel(document.querySelector('#projects .overflow-hidden')!),
+    touch: () => fireEvent.touchStart(track(), { touches: [{ clientX: 100 }] }),
+    drag: () => fireEvent.pointerDown(document.querySelector('#projects .overflow-hidden')!),
+    arrow: () => fireEvent.click(screen.getByRole('button', { name: 'Next project' })),
+    keyboard: () => fireEvent.keyDown(document.querySelector('#projects')!, { key: 'ArrowRight' }),
+    focus: () => keyboardFocus(true),
+  }
+
+  it('uses a 5 s quiet period', () => {
+    expect(AUTOSCROLL_RESUME_MS).toBe(5000)
+  })
+
+  it('advances on its own while idle', () => {
+    render(<ProjectsSection />)
+    const start = pos()
+    tick(4000)
+    expect(pos()).not.toBe(start)
+  })
+
+  for (const [name, input] of Object.entries(inputs)) {
+    it(`pauses on ${name} input and resumes after the quiet period`, () => {
+      render(<ProjectsSection />)
+      input()
+      const afterInput = pos()
+      if (name === 'focus') fireEvent.blur(screen.getAllByRole('link', { name: 'React' })[0])
+      tick(AUTOSCROLL_RESUME_MS - 1)
+      expect(pos()).toBe(afterInput)
+      tick(1) // quiet period over: interval restarts here
+      tick(3999)
+      expect(pos()).toBe(afterInput)
+      tick(1)
+      expect(pos()).not.toBe(afterInput)
+    })
+  }
+
+  it('stays paused while focus is inside, past the quiet period', () => {
+    render(<ProjectsSection />)
+    keyboardFocus(true)
+    const p = pos()
+    tick(AUTOSCROLL_RESUME_MS + 8000)
+    expect(pos()).toBe(p)
+  })
+
+  it('resumes after a mouse click that leaves an element focused', () => {
+    render(<ProjectsSection />)
+    keyboardFocus(false) // click focus: not :focus-visible, no blur follows
+    const p = pos()
+    tick(AUTOSCROLL_RESUME_MS - 1)
+    expect(pos()).toBe(p)
+    tick(1)
+    tick(3999)
+    expect(pos()).toBe(p)
+    tick(1)
+    expect(pos()).not.toBe(p)
+  })
+
+  it('restarts the quiet period on every new input', () => {
+    render(<ProjectsSection />)
+    inputs.wheel()
+    const p = pos()
+    tick(3000)
+    inputs.wheel()
+    tick(AUTOSCROLL_RESUME_MS - 1)
+    expect(pos()).toBe(p)
+    tick(1)
+    tick(3999)
+    expect(pos()).toBe(p)
+    tick(1)
+    expect(pos()).not.toBe(p)
+  })
+
+  it('does not autoscroll with prefers-reduced-motion', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      matches: q.includes('reduce'), media: q, addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    }))
+    render(<ProjectsSection />)
+    const p = pos()
+    tick(30000)
+    expect(pos()).toBe(p)
+    vi.unstubAllGlobals()
   })
 })
