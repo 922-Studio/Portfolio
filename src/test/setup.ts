@@ -23,7 +23,8 @@ vi.mock('next-intl', async () => {
   return {
     useTranslations: (namespace: string) => {
       const ns = (en[namespace] ?? {}) as Record<string, unknown>
-      return (key: string) => getByPath(ns, key)
+      return (key: string, params?: Record<string, string | number>) =>
+        getByPath(ns, key).replace(/\{(\w+)\}/g, (m, k) => (params && k in params ? String(params[k]) : m))
     },
     useLocale: () => 'en',
   }

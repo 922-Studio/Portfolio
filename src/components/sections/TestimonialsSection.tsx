@@ -1,5 +1,6 @@
 'use client';
 
+import {ChevronLeft, ChevronRight} from 'lucide-react';
 import {useTranslations} from 'next-intl';
 import Image from 'next/image';
 import {useCallback, useEffect, useRef, useState} from 'react';
@@ -15,7 +16,7 @@ const TESTIMONIALS = [
   },
 ];
 
-function ScrollableQuote({text, label}: {text: string; label: string}) {
+function ScrollableQuote({text, label, active}: {text: string; label: string; active: boolean}) {
   const ref = useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = useState(false);
   const [atStart, setAtStart] = useState(true);
@@ -47,7 +48,7 @@ function ScrollableQuote({text, label}: {text: string; label: string}) {
         ref={ref}
         onScroll={update}
         {...(overflow
-          ? {tabIndex: 0, role: 'region', 'aria-label': label}
+          ? {tabIndex: active ? 0 : -1, role: 'region', 'aria-label': label}
           : {})}
         data-scrollable={overflow ? 'true' : 'false'}
         className="max-h-[16.2rem] sm:max-h-[14.4rem] overflow-y-auto overscroll-contain rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-from"
@@ -80,45 +81,169 @@ function ScrollableQuote({text, label}: {text: string; label: string}) {
   );
 }
 
+const SWIPE_THRESHOLD = 50; // same as the projects carousel
+const ARROW_CLASS =
+  'z-10 rounded-full border border-border bg-surface/80 p-2 opacity-70 backdrop-blur-sm transition hover:bg-surface/70 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-from aria-disabled:cursor-not-allowed aria-disabled:opacity-30 aria-disabled:hover:bg-surface/80 aria-disabled:hover:opacity-30 sm:absolute sm:top-1/2 sm:-translate-y-1/2 sm:bg-surface/40 sm:opacity-50 sm:aria-disabled:opacity-20';
+
+type Metrics = {viewport: number; card: number; gap: number; inset: number};
+
 export function TestimonialsSection() {
   const t = useTranslations('testimonials');
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const [metrics, setMetrics] = useState<Metrics | null>(null);
+  const touch = useRef({x: 0, y: 0});
+
+  const total = TESTIMONIALS.length;
+  const last = total - 1;
+
+  // Card width and gap come from CSS; the translate math only measures them.
+  useEffect(() => {
+    const measure = () => {
+      const viewport = viewportRef.current;
+      const track = trackRef.current;
+      const first = track?.firstElementChild as HTMLElement | null;
+      if (!viewport || !track || !first) return;
+      setMetrics({
+        viewport: viewport.clientWidth,
+        card: first.offsetWidth,
+        gap: parseFloat(getComputedStyle(track).columnGap) || 0,
+        inset: track.offsetLeft,
+      });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (viewportRef.current) ro.observe(viewportRef.current);
+    window.addEventListener('resize', measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
+
+  // Bounded: slide i starts at the left inset; the last position is end-aligned so no empty space shows.
+  let offset = 0;
+  if (metrics) {
+    const trackWidth = total * metrics.card + (total - 1) * metrics.gap;
+    const min = Math.min(0, metrics.viewport - 2 * metrics.inset - trackWidth);
+    offset = Math.max(min, -index * (metrics.card + metrics.gap));
+  }
+
+  const goNext = useCallback(() => setIndex((i) => Math.min(last, i + 1)), [last]);
+  const goPrev = useCallback(() => setIndex((i) => Math.max(0, i - 1)), []);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select')) return;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goNext();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goPrev();
+    }
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touch.current = {x: e.touches[0].clientX, y: e.touches[0].clientY};
+  };
+
+  // Only a mostly horizontal swipe moves the carousel; vertical drags scroll the quote or the page.
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const dx = touch.current.x - e.changedTouches[0].clientX;
+    const dy = touch.current.y - e.changedTouches[0].clientY;
+    if (Math.abs(dx) > SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy)) {
+      if (dx > 0) goNext();
+      else goPrev();
+    }
+  };
 
   return (
-    <section id="testimonials" className="px-6 py-20">
+    <section id="testimonials" className="px-6 py-20 sm:px-20">
       <h2 className="text-center font-heading text-3xl font-bold sm:text-4xl">
         {t('heading')}
       </h2>
-      <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-2">
-        {TESTIMONIALS.map((item) => (
+      <div className="relative mt-12 -mx-6 max-w-5xl sm:mx-auto">
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={t('carouselLabel')}
+          tabIndex={0}
+          onKeyDown={handleKeyDown}
+          className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-from"
+        >
           <div
-            key={item.key}
-            className="flex flex-col rounded-xl border border-border bg-surface p-6 sm:p-8"
+            ref={viewportRef}
+            className="overflow-hidden py-2 [touch-action:pan-y]"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
           >
-            <ScrollableQuote
-              text={t(`${item.key}.quote`)}
-              label={t('scrollLabel', {name: t(`${item.key}.name`)})}
-            />
-            <div className="mt-6 flex items-center gap-4">
-              <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full">
-                <Image
-                  src={item.image}
-                  alt={t(`${item.key}.name`)}
-                  fill
-                  sizes="48px"
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <p className="font-heading font-semibold">
-                  {t(`${item.key}.name`)}
-                </p>
-                <p className="text-sm text-text-secondary">
-                  {t(`${item.key}.role`)}
-                </p>
-              </div>
+            <div
+              ref={trackRef}
+              data-index={index}
+              className={`ml-4 flex w-auto gap-4 transition-transform duration-500 ease-in-out motion-reduce:transition-none sm:ml-0 sm:gap-6 ${metrics ? '' : 'transition-none'}`}
+              style={{transform: `translateX(${offset}px)`}}
+            >
+              {TESTIMONIALS.map((item, i) => (
+                <div
+                  key={item.key}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={t('slideLabel', {current: i + 1, total})}
+                  data-active={i === index ? 'true' : 'false'}
+                  className="flex w-[calc(100%-2rem)] flex-shrink-0 flex-col rounded-xl border border-border bg-surface p-5 sm:w-[min(600px,calc(100%-48px))] sm:p-8"
+                >
+                  <ScrollableQuote
+                    text={t(`${item.key}.quote`)}
+                    label={t('scrollLabel', {name: t(`${item.key}.name`)})}
+                    active={i === index}
+                  />
+                  <div className="mt-6 flex items-center gap-4">
+                    <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full">
+                      <Image
+                        src={item.image}
+                        alt={t(`${item.key}.name`)}
+                        fill
+                        sizes="48px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div>
+                      <p className="font-heading font-semibold">
+                        {t(`${item.key}.name`)}
+                      </p>
+                      <p className="text-sm text-text-secondary">
+                        {t(`${item.key}.role`)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-        ))}
+        </div>
+
+        {/* Arrows: beside the carousel on sm+, below it on mobile so they never cover quote text. */}
+        <div className="mt-4 flex justify-center gap-4 sm:contents">
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label={t('previous')}
+            aria-disabled={index === 0}
+            className={`${ARROW_CLASS} sm:-left-14`}
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label={t('next')}
+            aria-disabled={index === last}
+            className={`${ARROW_CLASS} sm:-right-14`}
+          >
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </section>
   );

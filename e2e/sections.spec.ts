@@ -176,27 +176,27 @@ for (const locale of ['en', 'de']) {
           await cards.first().scrollIntoViewIfNeeded();
           await expect(cards.nth(0).locator('[data-fade]').first()).toBeAttached();
 
-          const boxes = await Promise.all([0, 1].map((i) => cards.nth(i).boundingBox()));
-          const [b0, b1] = boxes as {x: number; y: number; width: number; height: number}[];
-          if (width >= 768) {
-            expect(Math.abs(b0.y - b1.y)).toBeLessThanOrEqual(1);
-            expect(b1.x).toBeGreaterThan(b0.x + b0.width - 1);
-            expect(Math.abs(b0.height - b1.height)).toBeLessThanOrEqual(2);
-          } else {
-            expect(b1.y).toBeGreaterThan(b0.y + b0.height - 1);
-            expect(Math.abs(b0.x - b1.x)).toBeLessThanOrEqual(1);
-          }
+          // Eva's card is the second slide: nothing else in this test moves the carousel.
+          const [b0, b1] = (await Promise.all([0, 1].map((i) => cards.nth(i).boundingBox()))) as {
+            x: number;
+            y: number;
+            width: number;
+            height: number;
+          }[];
+          expect(Math.abs(b0.y - b1.y)).toBeLessThanOrEqual(1);
+          expect(b1.x).toBeGreaterThan(b0.x + b0.width - 1);
+          expect(Math.abs(b0.height - b1.height)).toBeLessThanOrEqual(2);
 
           // short card: no region, no visible fade
-          // At 768 the cards are only ~296 px wide inside, so his German text may overflow and legitimately scroll.
-          if (width !== 768) {
-            await expect(cards.nth(0).locator('[role="region"]')).toHaveCount(0);
-            for (const f of await cards.nth(0).locator('[data-fade]').all()) {
-              await expect(f).toHaveCSS('opacity', '0');
-            }
+          await expect(cards.nth(0).locator('[role="region"]')).toHaveCount(0);
+          for (const f of await cards.nth(0).locator('[data-fade]').all()) {
+            await expect(f).toHaveCSS('opacity', '0');
           }
 
-          // long card
+          // long card: bring the second slide in first
+          await page.locator('#testimonials button[aria-label^="Next"], #testimonials button[aria-label^="Nächste"]').click();
+          await expect(page.locator('#testimonials [data-index]')).toHaveAttribute('data-index', '1');
+          await page.waitForTimeout(700);
           const region = cards.nth(1).locator('[role="region"]');
           await expect(region).toHaveCount(1);
           await expect(region).toHaveAttribute('aria-label', /Eva Jordan/);

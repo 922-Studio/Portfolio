@@ -10,7 +10,7 @@ Gregor Krykon, 21, has been developing software out of passion for six years. Wi
 
 - AI development: Claude Code, agent harness, loop engineering, context engineering, prompt engineering, MCP
 - More agent tools: Codex, Cursor, Antigravity + CLI, Hermes, OpenClaw, Coder, DeepSeek Harness
-- Infrastructure & networking (in use on his own servers): Traefik, Cloudflare Tunnel, Cloudflare Access, Tailscale, Docker Compose, self-hosted GitHub Actions runners, Docker registry, Prometheus, Grafana, restic
+- Infrastructure & networking (in use on his own servers): Traefik, Cloudflare, DigitalOcean, Google Cloud, Tailscale, Docker Compose, self-hosted GitHub Actions runners, Docker registry, Prometheus, Grafana, restic
 - Daily (at work and in own projects): Python, Pytest, Playwright, GitHub Actions, Git, Docker, Linux
 - Hands-on (used at work or in own projects): Allure, FastAPI, PostgreSQL, TypeScript, React, Next.js, tomedo
 - Familiar (first experience): Kubernetes, Helm, Flutter, Redis, Shopware, WordPress

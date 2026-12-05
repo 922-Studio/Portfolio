@@ -110,6 +110,10 @@
   "testimonials": {
     "heading": "Empfehlungen",
     "scrollLabel": "Empfehlung von {name}, scrollbar",
+    "carouselLabel": "Empfehlungen-Karussell",
+    "slideLabel": "{current} von {total}",
+    "previous": "Vorherige Empfehlung",
+    "next": "Nächste Empfehlung",
     "soenke": {
       "quote": "Was ich an der Zusammenarbeit mit Gregor besonders schätze: Er setzt Ideen sofort um, statt sie endlos zu diskutieren. Sehr schnell entsteht ein funktionierendes Tool oder eine Seite, die anschließend gemeinsam weiterentwickelt und optimiert wird.",
       "name": "Sönke Busch",
