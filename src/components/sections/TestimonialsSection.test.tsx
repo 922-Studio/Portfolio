@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
-import { TestimonialsSection } from './TestimonialsSection'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { render, screen, fireEvent, act } from '@testing-library/react'
+import { TestimonialsSection, TESTIMONIAL_AUTOROTATE_MS } from './TestimonialsSection'
 
 describe('TestimonialsSection', () => {
   it('renders the section heading', () => {
@@ -136,5 +136,109 @@ describe('TestimonialsSection', () => {
     expect(scroller.className).toContain('max-h-[16.2rem]')
     expect(scroller.className).toContain('sm:max-h-[14.4rem]')
     expect(container.querySelector('[data-fade="bottom"]')!.className).toContain('h-[70px]')
+  })
+})
+
+describe('TestimonialsSection autorotate', () => {
+  const idx = () => document.querySelector('[data-index]')!.getAttribute('data-index')
+  const tick = (ms: number) => act(() => { vi.advanceTimersByTime(ms) })
+  const carousel = () => screen.getByRole('region', { name: 'Testimonials carousel' })
+
+  const spies: { mockRestore: () => void }[] = []
+  const spy = <T extends { mockRestore: () => void }>(s: T) => { spies.push(s); return s }
+  beforeEach(() => { vi.useFakeTimers() })
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); spies.forEach((s) => s.mockRestore()); spies.length = 0 })
+
+  it('uses a 15 s interval', () => {
+    expect(TESTIMONIAL_AUTOROTATE_MS).toBe(15000)
+  })
+
+  it('rotates after exactly 15 s and wraps from the last slide to the first', () => {
+    render(<TestimonialsSection />)
+    tick(TESTIMONIAL_AUTOROTATE_MS - 1)
+    expect(idx()).toBe('0')
+    tick(1)
+    expect(idx()).toBe('1')
+    tick(TESTIMONIAL_AUTOROTATE_MS)
+    expect(idx()).toBe('0')
+  })
+
+  it('keeps the arrows bounded for manual use', () => {
+    render(<TestimonialsSection />)
+    fireEvent.click(screen.getByRole('button', { name: 'Next testimonial' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Next testimonial' }))
+    expect(idx()).toBe('1')
+  })
+
+  const inputs: [string, () => void][] = [
+    ['arrow click', () => fireEvent.click(document.querySelector('button[aria-label="Previous testimonial"]')!)],
+    ['keyboard', () => fireEvent.keyDown(carousel(), { key: 'Tab' })],
+    ['touch', () => fireEvent.touchStart(carousel(), { touches: [{ clientX: 1, clientY: 1 }] })],
+    ['pointer drag', () => fireEvent.pointerDown(carousel())],
+    ['wheel', () => fireEvent.wheel(carousel())],
+    ['scroll inside a card', () => fireEvent.scroll(document.querySelector('[data-scrollable], blockquote')!.parentElement!)],
+    ['keyboard focus', () => fireEvent.focusIn(carousel())],
+  ]
+  it.each(inputs)('restarts the 15 s countdown on %s', (_n, act1) => {
+    spy(vi.spyOn(Element.prototype, 'matches')).mockReturnValue(false) // focus is mouse focus: no pause
+    render(<TestimonialsSection />)
+    tick(14000)
+    act(() => act1())
+    tick(14000)
+    expect(idx()).toBe('0')
+    tick(1000)
+    expect(idx()).toBe('1')
+  })
+
+  it('does not rotate under prefers-reduced-motion', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      matches: q.includes('reduce'), media: q, addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    }))
+    render(<TestimonialsSection />)
+    tick(60000)
+    expect(idx()).toBe('0')
+  })
+
+  it('pauses while hovered and restarts a full countdown after leaving', () => {
+    render(<TestimonialsSection />)
+    fireEvent.mouseEnter(carousel().parentElement!)
+    tick(60000)
+    expect(idx()).toBe('0')
+    fireEvent.mouseLeave(carousel().parentElement!)
+    tick(14999)
+    expect(idx()).toBe('0')
+    tick(1)
+    expect(idx()).toBe('1')
+  })
+
+  it('pauses while keyboard-focused', () => {
+    spy(vi.spyOn(Element.prototype, 'matches')).mockReturnValue(true)
+    render(<TestimonialsSection />)
+    fireEvent.focusIn(carousel())
+    tick(60000)
+    expect(idx()).toBe('0')
+    fireEvent.focusOut(carousel())
+    tick(15000)
+    expect(idx()).toBe('1')
+  })
+
+  it('does not pause on mouse-click focus', () => {
+    spy(vi.spyOn(Element.prototype, 'matches')).mockReturnValue(false)
+    render(<TestimonialsSection />)
+    fireEvent.focusIn(carousel())
+    tick(15000)
+    expect(idx()).toBe('1')
+  })
+
+  it('pauses while the tab is hidden and resumes when visible', () => {
+    render(<TestimonialsSection />)
+    const hidden = spy(vi.spyOn(document, 'hidden', 'get')).mockReturnValue(true)
+    act(() => { document.dispatchEvent(new Event('visibilitychange')) })
+    tick(60000)
+    expect(idx()).toBe('0')
+    hidden.mockReturnValue(false)
+    act(() => { document.dispatchEvent(new Event('visibilitychange')) })
+    tick(15000)
+    expect(idx()).toBe('1')
   })
 })
