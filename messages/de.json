@@ -31,16 +31,14 @@
       "infra": "Infrastruktur & Netzwerk",
       "agents": "Weitere Agent-Tools",
       "daily": "Täglich",
-      "practical": "Praktisch eingesetzt",
-      "familiar": "Kennengelernt"
+      "practical": "Praktisch eingesetzt"
     },
     "levelHints": {
       "ai": "Damit baue ich meine eigenen Projekte",
       "infra": "Läuft auf meinen eigenen Servern",
       "agents": "Ausprobiert und im Alltag eingesetzt",
       "daily": "Im Job und in meinen eigenen Projekten",
-      "practical": "Im Job oder in eigenen Projekten genutzt",
-      "familiar": "Erste Erfahrungen"
+      "practical": "Im Job oder in eigenen Projekten genutzt"
     }
   },
   "certifications": {

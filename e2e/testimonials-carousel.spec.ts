@@ -122,11 +122,64 @@ test.describe('Testimonials carousel', () => {
   });
 });
 
+// Autorotate uses the production 15 s interval; Playwright's fake clock (page.clock) drives time, no test-only hook.
+test.describe('Testimonials carousel autorotate', () => {
+  test.use({viewport: {width: 1440, height: 900}});
+  test.beforeEach(async ({page}) => {
+    await page.clock.install();
+    await page.goto('/en');
+    await page.locator('#testimonials h2').scrollIntoViewIfNeeded();
+  });
+
+  test('rotates after 15 s idle and wraps back to the first slide', async ({page}) => {
+    await page.clock.runFor(14000);
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '0');
+    await page.clock.runFor(1500);
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '1');
+    await page.clock.runFor(15000);
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '0');
+  });
+
+  test('an arrow click resets the countdown', async ({page}) => {
+    await page.clock.runFor(10000);
+    await page.locator(NEXT).click();
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '1');
+    await page.locator(PREV).click();
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '0');
+    await page.mouse.move(0, 0);
+    await page.clock.runFor(14000);
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '0');
+    await page.clock.runFor(1500);
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '1');
+  });
+});
+
+test.describe('Testimonials carousel autorotate on touch devices', () => {
+  test.use({viewport: {width: 390, height: 800}, hasTouch: true});
+  test('a tap restarts the countdown and rotation continues', async ({page}) => {
+    await page.clock.install();
+    await page.goto('/en');
+    await page.locator('#testimonials h2').scrollIntoViewIfNeeded();
+    await page.clock.runFor(10000);
+    await page.locator('#testimonials [aria-roledescription="carousel"]').tap();
+    await page.clock.runFor(14000);
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '0');
+    await page.clock.runFor(1500);
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '1');
+  });
+});
+
 test.describe('Testimonials carousel reduced motion', () => {
   test.use({reducedMotion: 'reduce'});
   test('no slide transition', async ({page}) => {
     await page.goto('/en');
     await expect(page.locator(TRACK)).toHaveCSS('transition-property', 'none');
+  });
+  test('does not rotate on its own', async ({page}) => {
+    await page.clock.install();
+    await page.goto('/en');
+    await page.clock.runFor(45000);
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '0');
   });
 });
 

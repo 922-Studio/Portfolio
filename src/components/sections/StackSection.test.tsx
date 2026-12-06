@@ -3,10 +3,10 @@ import { render, screen } from '@testing-library/react'
 import { StackSection } from './StackSection'
 
 describe('StackSection', () => {
-  it('renders the AI group, infrastructure, the agent tools and the three honest tiers', () => {
+  it('renders the AI group, infrastructure, the agent tools and the two honest tiers', () => {
     render(<StackSection />)
     const groups = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
-    expect(groups).toEqual(['AI development', 'Infrastructure & networking', 'More agent tools', 'Daily', 'Hands-on', 'Familiar'])
+    expect(groups).toEqual(['AI development', 'Infrastructure & networking', 'More agent tools', 'Daily', 'Hands-on'])
   })
 
   it('shows AI topics as plain icon tiles with short labels only', () => {

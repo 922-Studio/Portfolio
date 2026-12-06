@@ -4,6 +4,7 @@ import {ChevronLeft, ChevronRight} from 'lucide-react';
 import {useTranslations} from 'next-intl';
 import Image from 'next/image';
 import {useCallback, useEffect, useRef, useState} from 'react';
+import {useAutoAdvance} from '@/hooks/useAutoAdvance';
 
 const TESTIMONIALS = [
   {
@@ -81,6 +82,9 @@ function ScrollableQuote({text, label, active}: {text: string; label: string; ac
   );
 }
 
+/** Idle time before the carousel moves to the next testimonial on its own. */
+export const TESTIMONIAL_AUTOROTATE_MS = 15000;
+
 const SWIPE_THRESHOLD = 50; // same as the projects carousel
 const ARROW_CLASS =
   'z-10 rounded-full border border-border bg-surface/80 p-2 opacity-70 backdrop-blur-sm transition hover:bg-surface/70 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-from aria-disabled:cursor-not-allowed aria-disabled:opacity-30 aria-disabled:hover:bg-surface/80 aria-disabled:hover:opacity-30 sm:absolute sm:top-1/2 sm:-translate-y-1/2 sm:bg-surface/40 sm:opacity-50 sm:aria-disabled:opacity-20';
@@ -94,6 +98,7 @@ export function TestimonialsSection() {
   const [index, setIndex] = useState(0);
   const [metrics, setMetrics] = useState<Metrics | null>(null);
   const touch = useRef({x: 0, y: 0});
+  const rootRef = useRef<HTMLDivElement>(null);
 
   const total = TESTIMONIALS.length;
   const last = total - 1;
@@ -133,6 +138,10 @@ export function TestimonialsSection() {
   const goNext = useCallback(() => setIndex((i) => Math.min(last, i + 1)), [last]);
   const goPrev = useCallback(() => setIndex((i) => Math.max(0, i - 1)), []);
 
+  // Automatic rotation wraps from the last slide back to the first; the arrows stay bounded for manual use.
+  const autoNext = useCallback(() => setIndex((i) => (i >= last ? 0 : i + 1)), [last]);
+  useAutoAdvance(rootRef, autoNext, TESTIMONIAL_AUTOROTATE_MS);
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select')) return;
     if (e.key === 'ArrowRight') {
@@ -163,7 +172,7 @@ export function TestimonialsSection() {
       <h2 className="text-center font-heading text-3xl font-bold sm:text-4xl">
         {t('heading')}
       </h2>
-      <div className="relative mt-12 -mx-6 max-w-5xl sm:mx-auto">
+      <div ref={rootRef} className="relative mt-12 -mx-6 max-w-5xl sm:mx-auto">
         <div
           role="region"
           aria-roledescription="carousel"

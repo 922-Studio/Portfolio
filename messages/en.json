@@ -31,16 +31,14 @@
       "infra": "Infrastructure & networking",
       "agents": "More agent tools",
       "daily": "Daily",
-      "practical": "Hands-on",
-      "familiar": "Familiar"
+      "practical": "Hands-on"
     },
     "levelHints": {
       "ai": "How I build my own projects",
       "infra": "In use on my own servers",
       "agents": "Tried and used in practice",
       "daily": "At work and in my own projects",
-      "practical": "Used at work or in my own projects",
-      "familiar": "First experience"
+      "practical": "Used at work or in my own projects"
     }
   },
   "certifications": {

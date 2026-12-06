@@ -80,7 +80,7 @@ test.describe('Stack Section', () => {
 
   test('renders all stack groups', async ({page}) => {
     const categories = page.locator('#stack h3');
-    await expect(categories).toHaveCount(6);
+    await expect(categories).toHaveCount(5);
   });
 
   test('tech items link to external documentation', async ({page}) => {
