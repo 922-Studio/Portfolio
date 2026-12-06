@@ -154,6 +154,21 @@ test.describe('Testimonials carousel autorotate', () => {
   });
 });
 
+test.describe('Testimonials carousel autorotate on touch devices', () => {
+  test.use({viewport: {width: 390, height: 800}, hasTouch: true});
+  test('a tap restarts the countdown and rotation continues', async ({page}) => {
+    await page.clock.install();
+    await page.goto('/en');
+    await page.locator('#testimonials h2').scrollIntoViewIfNeeded();
+    await page.clock.runFor(10000);
+    await page.locator('#testimonials [aria-roledescription="carousel"]').tap();
+    await page.clock.runFor(14000);
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '0');
+    await page.clock.runFor(1500);
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '1');
+  });
+});
+
 test.describe('Testimonials carousel reduced motion', () => {
   test.use({reducedMotion: 'reduce'});
   test('no slide transition', async ({page}) => {

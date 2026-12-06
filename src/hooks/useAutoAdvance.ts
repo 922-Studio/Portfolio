@@ -51,8 +51,19 @@ export function useAutoAdvance(
     const sync = () => setPaused(hovered || focused || document.hidden);
     const bump = () => setRestart((n) => n + 1);
 
-    const onEnter = () => { hovered = true; sync(); };
-    const onLeave = () => { hovered = false; sync(); bump(); };
+    // Only a real mouse pointer counts as hover: a touch tap fires mouseenter without a matching mouseleave
+    // and would otherwise leave the rotation paused for good.
+    const onEnter = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      hovered = true;
+      sync();
+    };
+    const onLeave = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      hovered = false;
+      sync();
+      bump();
+    };
     const onFocusIn = (e: FocusEvent) => {
       if (e.target instanceof Element && isKeyboardFocus(e.target)) focused = true;
       sync();
@@ -63,8 +74,8 @@ export function useAutoAdvance(
 
     MANUAL_EVENTS.forEach((ev) => el.addEventListener(ev, bump, {passive: true}));
     el.addEventListener('scroll', bump, {capture: true, passive: true}); // scrolling inside a card
-    el.addEventListener('mouseenter', onEnter);
-    el.addEventListener('mouseleave', onLeave);
+    el.addEventListener('pointerenter', onEnter);
+    el.addEventListener('pointerleave', onLeave);
     el.addEventListener('focusin', onFocusIn);
     el.addEventListener('focusout', onFocusOut);
     document.addEventListener('visibilitychange', onVisibility);
@@ -72,8 +83,8 @@ export function useAutoAdvance(
     return () => {
       MANUAL_EVENTS.forEach((ev) => el.removeEventListener(ev, bump));
       el.removeEventListener('scroll', bump, {capture: true});
-      el.removeEventListener('mouseenter', onEnter);
-      el.removeEventListener('mouseleave', onLeave);
+      el.removeEventListener('pointerenter', onEnter);
+      el.removeEventListener('pointerleave', onLeave);
       el.removeEventListener('focusin', onFocusIn);
       el.removeEventListener('focusout', onFocusOut);
       document.removeEventListener('visibilitychange', onVisibility);

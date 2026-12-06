@@ -199,12 +199,27 @@ describe('TestimonialsSection autorotate', () => {
     expect(idx()).toBe('0')
   })
 
-  it('pauses while hovered and restarts a full countdown after leaving', () => {
+  // jsdom has no PointerEvent: build a plain event that carries pointerType
+  const pointer = (el: Element, type: string, pointerType: string) =>
+    act(() => {
+      const e = new Event(type)
+      Object.defineProperty(e, 'pointerType', { value: pointerType })
+      el.dispatchEvent(e)
+    })
+
+  it('does not pause on a touch pointer entering (tap without leave)', () => {
     render(<TestimonialsSection />)
-    fireEvent.mouseEnter(carousel().parentElement!)
+    pointer(carousel().parentElement!, 'pointerenter', 'touch')
+    tick(15000)
+    expect(idx()).toBe('1')
+  })
+
+  it('pauses while a mouse hovers and restarts a full countdown after leaving', () => {
+    render(<TestimonialsSection />)
+    pointer(carousel().parentElement!, 'pointerenter', 'mouse')
     tick(60000)
     expect(idx()).toBe('0')
-    fireEvent.mouseLeave(carousel().parentElement!)
+    pointer(carousel().parentElement!, 'pointerleave', 'mouse')
     tick(14999)
     expect(idx()).toBe('0')
     tick(1)
