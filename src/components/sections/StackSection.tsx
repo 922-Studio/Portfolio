@@ -35,7 +35,7 @@ type StackItem = {Icon: IconType | null; label: string; color: string; lightColo
 const ACCENT = '#6366F1';
 
 // Tiers are deliberately honest: "infra" = runs on my own servers, "daily" = at work and in my own projects,
-// "practical" = used at work or in my own projects, "familiar" = first experience.
+// "practical" = used at work or in my own projects.
 const CATEGORIES: {key: string; items: StackItem[]}[] = [
   {
     key: 'ai',
@@ -89,11 +89,6 @@ const CATEGORIES: {key: string; items: StackItem[]}[] = [
       {Icon: SiWordpress,  label: 'WordPress',  color: '#21759B', docUrl: 'https://developer.wordpress.org'},
       {Icon: SiReact,      label: 'React',      color: '#61DAFB', docUrl: 'https://react.dev'},
       {Icon: null,         label: 'tomedo',     color: ACCENT, docUrl: 'https://tomedo.de/'},
-    ],
-  },
-  {
-    key: 'familiar',
-    items: [
       {Icon: SiTypescript, label: 'TypeScript', color: '#3178C6', docUrl: 'https://www.typescriptlang.org/docs/'},
       {Icon: SiNextdotjs,  label: 'Next.js',    color: 'currentColor', docUrl: 'https://nextjs.org/docs'},
       {Icon: SiFlutter,    label: 'Flutter',    color: '#02569B', docUrl: 'https://docs.flutter.dev'},
