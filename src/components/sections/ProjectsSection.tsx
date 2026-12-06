@@ -52,6 +52,8 @@ type Project = {
   key: string;
   tags: string[];
   image?: string;
+  /** The image is a diagram: alt text comes from `projects.<key>.image_alt` and the SVG is served as is. */
+  diagram?: boolean;
   icon?: LucideIcon;
   liveUrl?: string;
   repoUrl?: string;
@@ -65,12 +67,16 @@ const PROJECTS: Project[] = [
   {
     key: 'agent_harness',
     icon: Bot,
+    image: '/images/projects/diagram-orchestrator.svg',
+    diagram: true,
     tags: ['Claude Code', 'Python', 'MCP'],
     agentBuilt: true,
   },
   {
     key: 'homelab',
     icon: Container,
+    image: '/images/projects/diagram-homelab.svg',
+    diagram: true,
     tags: ['Docker', 'Traefik', 'Cloudflare', 'Tailscale', 'Prometheus', 'Grafana'],
     agentBuilt: true,
   },
@@ -85,6 +91,8 @@ const PROJECTS: Project[] = [
   {
     key: 'workflows',
     icon: GitMerge,
+    image: '/images/projects/diagram-workflows.svg',
+    diagram: true,
     tags: ['GitHub Actions', 'Python', 'Gemini', 'MCP'],
     repoUrl: 'https://github.com/922-Studio/workflows',
     agentBuilt: true,
@@ -140,14 +148,25 @@ const PROJECTS: Project[] = [
 const CARD_WIDTH_SM = 280; // mobile
 const CARD_WIDTH_LG = 320; // sm+
 const GAP = 24; // gap-6
+const AUTOSCROLL_MS = 4000; // idle time between automatic steps
+/** Autoscroll stays off this long after the LAST manual input (wheel, touch, drag, arrow, key, focus). */
+export const AUTOSCROLL_RESUME_MS = 5000;
 
-function CardBody({project, title, desc, agentBuiltLabel}: {project: Project; title: string; desc: string; agentBuiltLabel: string}) {
+function isKeyboardFocus(el: Element) {
+  try {
+    return el.matches(':focus-visible');
+  } catch {
+    return true; // no :focus-visible support: treat as keyboard focus (safe: pauses)
+  }
+}
+
+function CardBody({project, title, desc, imageAlt, agentBuiltLabel}: {project: Project; title: string; desc: string; imageAlt: string; agentBuiltLabel: string}) {
   const Icon = project.icon;
   const inner = (
     <>
       <div className="relative aspect-video bg-surface-hover">
         {project.image ? (
-          <Image src={project.image} alt={title} fill sizes="(min-width: 640px) 320px, 280px" className="object-cover" />
+          <Image src={project.image} alt={project.diagram ? imageAlt : title} fill sizes="(min-width: 640px) 320px, 280px" className="object-cover" unoptimized={project.diagram} />
         ) : (
           Icon && (
             <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-accent-from/20 to-accent-to/20 text-accent-from">
@@ -181,7 +200,12 @@ export function ProjectsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(PROJECTS.length);
   const [transitionEnabled, setTransitionEnabled] = useState(true);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(false); // tab hidden
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [manual, setManual] = useState(false); // within the quiet period after manual input
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const manualTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [containerWidth, setContainerWidth] = useState(0);
   const [cardWidth, setCardWidth] = useState(CARD_WIDTH_LG);
   const touchStartX = useRef(0);
@@ -205,6 +229,27 @@ export function ProjectsSection() {
 
   // Center the current card in the viewport
   const offset = (containerWidth - cardWidth) / 2 - currentIndex * step;
+
+  // Any manual input (re)starts the quiet period; autoscroll resumes AUTOSCROLL_RESUME_MS after the last one.
+  const markManual = useCallback(() => {
+    setManual(true);
+    if (manualTimer.current) clearTimeout(manualTimer.current);
+    manualTimer.current = setTimeout(() => setManual(false), AUTOSCROLL_RESUME_MS);
+  }, []);
+
+  useEffect(() => () => {
+    if (manualTimer.current) clearTimeout(manualTimer.current);
+  }, []);
+
+  // No autoscroll at all when the user prefers reduced motion
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!mq) return;
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener?.('change', update);
+    return () => mq.removeEventListener?.('change', update);
+  }, []);
 
   const goNext = useCallback(() => {
     setTransitionEnabled(true);
@@ -250,16 +295,26 @@ export function ProjectsSection() {
     return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
   }, [totalSlides]);
 
-  // Auto-advance
+  // Auto-advance: only while idle (not hidden, hovered, focused, in the quiet period or reduced motion)
+  const autoscrollOn = !(paused || hovered || focused || manual || reducedMotion);
   useEffect(() => {
-    if (paused) return;
-    const interval = setInterval(goNext, 4000);
+    if (!autoscrollOn) return;
+    const interval = setInterval(goNext, AUTOSCROLL_MS);
     return () => clearInterval(interval);
-  }, [paused, goNext]);
+  }, [autoscrollOn, goNext]);
+
+  const manualPrev = () => {
+    markManual();
+    goPrev();
+  };
+  const manualNext = () => {
+    markManual();
+    goNext();
+  };
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
-    setPaused(true);
+    markManual();
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
@@ -268,11 +323,24 @@ export function ProjectsSection() {
       if (diff > 0) goNext();
       else goPrev();
     }
-    setPaused(false);
+    markManual();
   };
 
   return (
-    <section id="projects" className="px-6 py-20 sm:px-20">
+    <section
+      id="projects"
+      className="px-6 py-20 sm:px-20"
+      onKeyDown={markManual}
+      onFocus={(e) => {
+        // Only keyboard focus holds the pause: a mouse click also focuses the arrow or link and would never release it
+        if (isKeyboardFocus(e.target)) setFocused(true);
+        markManual();
+      }}
+      onBlur={() => {
+        setFocused(false);
+        markManual();
+      }}
+    >
       <h2 className="text-center font-heading text-3xl font-bold sm:text-4xl">
         {t('heading')}
       </h2>
@@ -281,7 +349,7 @@ export function ProjectsSection() {
         className="relative mx-auto mt-12 max-w-5xl"
       >
         {/* Carousel viewport */}
-        <div ref={containerRef} className="overflow-hidden py-2">
+        <div ref={containerRef} className="overflow-hidden py-2" onWheel={markManual} onPointerDown={markManual}>
           <div
             className={`flex gap-6 ${transitionEnabled ? 'transition-transform duration-500 ease-in-out' : ''}`}
             style={{transform: `translateX(${offset}px)`}}
@@ -292,8 +360,8 @@ export function ProjectsSection() {
             {slides.map((project, i) => (
               <div
                 key={`${project.key}-${i}`}
-                onMouseEnter={() => setPaused(true)}
-                onMouseLeave={() => setPaused(false)}
+                onMouseEnter={() => setHovered(true)}
+                onMouseLeave={() => setHovered(false)}
                 className="flex flex-shrink-0 flex-col overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:border-accent-from/40 hover:shadow-md hover:shadow-accent-from/10"
                 style={{width: `${cardWidth}px`}}
               >
@@ -301,6 +369,7 @@ export function ProjectsSection() {
                   project={project}
                   title={t(`${project.key}.title`)}
                   desc={t(`${project.key}.desc`)}
+                  imageAlt={project.diagram ? t(`${project.key}.image_alt`) : ''}
                   agentBuiltLabel={t('agent_built')}
                 />
                 {/* Links row */}
@@ -349,23 +418,23 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Left arrow */}
-        <button
-          onClick={goPrev}
-          aria-label="Previous project"
-          className="absolute left-0 sm:-left-14 top-1/2 z-10 -translate-y-1/2 rounded-full border border-border bg-surface/80 sm:bg-surface/40 p-2 opacity-70 sm:opacity-50 backdrop-blur-sm transition hover:bg-surface/70 hover:opacity-100"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-
-        {/* Right arrow */}
-        <button
-          onClick={goNext}
-          aria-label="Next project"
-          className="absolute right-0 sm:-right-14 top-1/2 z-10 -translate-y-1/2 rounded-full border border-border bg-surface/80 sm:bg-surface/40 p-2 opacity-70 sm:opacity-50 backdrop-blur-sm transition hover:bg-surface/70 hover:opacity-100"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
+        {/* Arrows: beside the carousel on sm+, below it on mobile so they never cover card text. */}
+        <div className="mt-4 flex justify-center gap-4 sm:contents">
+          <button
+            onClick={manualPrev}
+            aria-label="Previous project"
+            className="rounded-full border border-border bg-surface/80 p-2 opacity-70 backdrop-blur-sm transition hover:bg-surface/70 hover:opacity-100 sm:absolute sm:-left-14 sm:top-1/2 sm:z-10 sm:-translate-y-1/2 sm:bg-surface/40 sm:opacity-50 "
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            onClick={manualNext}
+            aria-label="Next project"
+            className="rounded-full border border-border bg-surface/80 p-2 opacity-70 backdrop-blur-sm transition hover:bg-surface/70 hover:opacity-100 sm:absolute sm:-right-14 sm:top-1/2 sm:z-10 sm:-translate-y-1/2 sm:bg-surface/40 sm:opacity-50 "
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
       </div>
     </section>
   );

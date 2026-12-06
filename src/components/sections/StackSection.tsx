@@ -17,13 +17,15 @@ import {
   SiFastapi,
   SiTypescript,
   SiCloudflare,
+  SiDigitalocean,
+  SiGooglecloud,
   SiTailscale,
   SiTraefikproxy,
   SiReact,
   SiFlutter,
   SiPostgresql,
 } from 'react-icons/si';
-import {LuDatabaseBackup, LuFactory, LuLayers, LuMessageSquareCode, LuRepeat, LuServer, LuShieldCheck, LuWorkflow} from 'react-icons/lu';
+import {LuDatabaseBackup, LuFactory, LuLayers, LuMessageSquareCode, LuRepeat, LuServer, LuWorkflow} from 'react-icons/lu';
 import {useTranslations} from 'next-intl';
 import type {IconType} from 'react-icons';
 
@@ -33,7 +35,7 @@ type StackItem = {Icon: IconType | null; label: string; color: string; lightColo
 const ACCENT = '#6366F1';
 
 // Tiers are deliberately honest: "infra" = runs on my own servers, "daily" = at work and in my own projects,
-// "practical" = used at work or in my own projects, "familiar" = first experience.
+// "practical" = used at work or in my own projects.
 const CATEGORIES: {key: string; items: StackItem[]}[] = [
   {
     key: 'ai',
@@ -51,8 +53,9 @@ const CATEGORIES: {key: string; items: StackItem[]}[] = [
     key: 'infra',
     items: [
       {Icon: SiTraefikproxy,   label: 'Traefik',             color: '#24A1C1', docUrl: 'https://doc.traefik.io/traefik/'},
-      {Icon: SiCloudflare,     label: 'Cloudflare Tunnel',   color: '#F38020', docUrl: 'https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/'},
-      {Icon: LuShieldCheck,    label: 'Cloudflare Access',   color: '#F38020', docUrl: 'https://developers.cloudflare.com/cloudflare-one/policies/access/'},
+      {Icon: SiCloudflare,     label: 'Cloudflare',          color: '#F38020', docUrl: 'https://developers.cloudflare.com'},
+      {Icon: SiDigitalocean,   label: 'DigitalOcean',        color: '#0080FF', docUrl: 'https://docs.digitalocean.com'},
+      {Icon: SiGooglecloud,    label: 'Google Cloud',        color: '#4285F4', docUrl: 'https://cloud.google.com/docs'},
       {Icon: SiTailscale,      label: 'Tailscale',           color: 'currentColor', docUrl: 'https://tailscale.com/kb'},
       {Icon: SiDocker,         label: 'Docker Compose',      color: '#2496ED', docUrl: 'https://docs.docker.com/compose/'},
       {Icon: LuServer,         label: 'Self-hosted Runners', color: '#2088FF', docUrl: 'https://docs.github.com/en/actions/concepts/runners/self-hosted-runners'},
@@ -86,11 +89,6 @@ const CATEGORIES: {key: string; items: StackItem[]}[] = [
       {Icon: SiWordpress,  label: 'WordPress',  color: '#21759B', docUrl: 'https://developer.wordpress.org'},
       {Icon: SiReact,      label: 'React',      color: '#61DAFB', docUrl: 'https://react.dev'},
       {Icon: null,         label: 'tomedo',     color: ACCENT, docUrl: 'https://tomedo.de/'},
-    ],
-  },
-  {
-    key: 'familiar',
-    items: [
       {Icon: SiTypescript, label: 'TypeScript', color: '#3178C6', docUrl: 'https://www.typescriptlang.org/docs/'},
       {Icon: SiNextdotjs,  label: 'Next.js',    color: 'currentColor', docUrl: 'https://nextjs.org/docs'},
       {Icon: SiFlutter,    label: 'Flutter',    color: '#02569B', docUrl: 'https://docs.flutter.dev'},
