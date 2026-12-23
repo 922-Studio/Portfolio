@@ -25,6 +25,7 @@ export function useAutoAdvance(
   containerRef: RefObject<HTMLElement | null>,
   onAdvance: () => void,
   intervalMs: number,
+  enabled: boolean,
 ) {
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -92,11 +93,11 @@ export function useAutoAdvance(
   }, [containerRef]);
 
   useEffect(() => {
-    if (reduced || paused) return;
+    if (!enabled || reduced || paused) return;
     const id = setTimeout(() => {
       advance.current();
       setRestart((n) => n + 1);
     }, intervalMs);
     return () => clearTimeout(id);
-  }, [reduced, paused, restart, intervalMs]);
+  }, [enabled, reduced, paused, restart, intervalMs]);
 }

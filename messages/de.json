@@ -112,6 +112,7 @@
     "heading": "Empfehlungen",
     "scrollLabel": "Empfehlung von {name}, scrollbar",
     "carouselLabel": "Empfehlungen-Karussell",
+    "autoAdvance": "Automatischer Wechsel",
     "slideLabel": "{current} von {total}",
     "previous": "Vorherige Empfehlung",
     "next": "Nächste Empfehlung",

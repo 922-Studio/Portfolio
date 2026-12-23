@@ -2,8 +2,8 @@ import {test, expect} from './fixtures';
 import type {Page} from '@playwright/test';
 
 const TRACK = '#testimonials [data-index]';
-const NEXT = '#testimonials button[aria-label="Next testimonial"]';
-const PREV = '#testimonials button[aria-label="Previous testimonial"]';
+const NEXT = '#testimonials button[data-carousel-arrow="next"]';
+const PREV = '#testimonials button[data-carousel-arrow="previous"]';
 
 async function settle(page: Page) {
   let prev = '';
@@ -140,6 +140,20 @@ test.describe('Testimonials carousel autorotate', () => {
     await expect(page.locator(TRACK)).toHaveAttribute('data-index', '0');
   });
 
+  test('rotation stays paused until it is explicitly enabled again', async ({page}) => {
+    const rotation = page.getByRole('button', {name: 'Automatic rotation'});
+    await rotation.click();
+    await expect(rotation).toHaveAttribute('aria-pressed', 'false');
+    await page.mouse.move(0, 0);
+    await page.clock.runFor(45000);
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '0');
+    await rotation.click();
+    await expect(rotation).toHaveAttribute('aria-pressed', 'true');
+    await page.mouse.move(0, 0);
+    await page.clock.runFor(15000);
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '1');
+  });
+
   test('an arrow click resets the countdown', async ({page}) => {
     await page.clock.runFor(10000);
     await page.locator(NEXT).click();
@@ -170,7 +184,7 @@ test.describe('Testimonials carousel autorotate on touch devices', () => {
 });
 
 test.describe('Testimonials carousel reduced motion', () => {
-  test.use({reducedMotion: 'reduce'});
+  test.use({contextOptions: {reducedMotion: 'reduce'}});
   test('no slide transition', async ({page}) => {
     await page.goto('/en');
     await expect(page.locator(TRACK)).toHaveCSS('transition-property', 'none');
@@ -194,8 +208,6 @@ for (const locale of ['en', 'de']) {
           await page.addInitScript((theme) => localStorage.setItem('theme', theme), scheme);
           await page.goto(`/${locale}`);
           await page.locator('#testimonials h2').scrollIntoViewIfNeeded();
-          const NEXT = page.locator('#testimonials button').nth(1);
-          const PREV = page.locator('#testimonials button').first();
           const cards = page.locator('#testimonials [aria-roledescription="slide"]');
           const vp = (await page.locator(TRACK).locator('..').boundingBox())!;
           const b0 = (await cards.nth(0).boundingBox())!;
@@ -210,7 +222,7 @@ for (const locale of ['en', 'de']) {
           // arrows never overlap card text
           const overlaps = await page.evaluate(() => {
             const vpr = document.querySelector('#testimonials [data-index]')!.parentElement!.getBoundingClientRect();
-            const btns = [...document.querySelectorAll('#testimonials button')].map((b) => b.getBoundingClientRect());
+            const btns = [...document.querySelectorAll('#testimonials button[data-carousel-arrow]')].map((b) => b.getBoundingClientRect());
             // only text that is actually visible inside the carousel viewport counts
             const texts = [...document.querySelectorAll('#testimonials blockquote, #testimonials [role="group"] p')]
               .map((p) => p.getBoundingClientRect())
@@ -224,7 +236,7 @@ for (const locale of ['en', 'de']) {
           expect(noOverflow).toBe(true);
 
           // second slide: end-aligned, previous card peeks, still no overflow
-          await NEXT.click();
+          await page.locator(NEXT).click();
           await settle(page);
           const c0 = (await cards.nth(0).boundingBox())!;
           const c1 = (await cards.nth(1).boundingBox())!;
@@ -238,10 +250,10 @@ for (const locale of ['en', 'de']) {
             const dir = process.env.SHOT_DIR;
             const key = `${locale}-${width}-${scheme}`;
             const sec = page.locator('#testimonials');
-            await PREV.click();
+            await page.locator(PREV).click();
             await settle(page);
             await sec.screenshot({path: `${dir}/${key}-slide1.png`});
-            await NEXT.click();
+            await page.locator(NEXT).click();
             await settle(page);
             await sec.screenshot({path: `${dir}/${key}-slide2.png`});
             const region = page.locator('#testimonials [data-scrollable="true"]');

@@ -96,6 +96,7 @@ export function TestimonialsSection() {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  const [autoAdvanceEnabled, setAutoAdvanceEnabled] = useState(true);
   const [metrics, setMetrics] = useState<Metrics | null>(null);
   const touch = useRef({x: 0, y: 0});
   const rootRef = useRef<HTMLDivElement>(null);
@@ -140,7 +141,7 @@ export function TestimonialsSection() {
 
   // Automatic rotation wraps from the last slide back to the first; the arrows stay bounded for manual use.
   const autoNext = useCallback(() => setIndex((i) => (i >= last ? 0 : i + 1)), [last]);
-  useAutoAdvance(rootRef, autoNext, TESTIMONIAL_AUTOROTATE_MS);
+  useAutoAdvance(rootRef, autoNext, TESTIMONIAL_AUTOROTATE_MS, autoAdvanceEnabled);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select')) return;
@@ -173,6 +174,14 @@ export function TestimonialsSection() {
         {t('heading')}
       </h2>
       <div ref={rootRef} className="relative mt-12 -mx-6 max-w-5xl sm:mx-auto">
+        <button
+          type="button"
+          aria-pressed={autoAdvanceEnabled}
+          className="mx-auto mb-4 block rounded-md border border-border px-3 py-1 text-sm aria-pressed:bg-accent-from/15"
+          onClick={() => setAutoAdvanceEnabled((enabled) => !enabled)}
+        >
+          {t('autoAdvance')}
+        </button>
         <div
           role="region"
           aria-roledescription="carousel"
@@ -237,6 +246,7 @@ export function TestimonialsSection() {
           <button
             type="button"
             onClick={goPrev}
+            data-carousel-arrow="previous"
             aria-label={t('previous')}
             aria-disabled={index === 0}
             className={`${ARROW_CLASS} sm:-left-14`}
@@ -246,6 +256,7 @@ export function TestimonialsSection() {
           <button
             type="button"
             onClick={goNext}
+            data-carousel-arrow="next"
             aria-label={t('next')}
             aria-disabled={index === last}
             className={`${ARROW_CLASS} sm:-right-14`}
