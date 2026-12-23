@@ -64,7 +64,10 @@ vi.mock('@/i18n/navigation', async () => {
       href: string
       children: unknown
       [key: string]: unknown
-    }) => createElement('a', { href, ...rest }, children as never),
+    }) => {
+      delete rest.scroll
+      return createElement('a', { href, ...rest }, children as never)
+    },
     usePathname: () => '/',
     useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
   }
@@ -86,8 +89,7 @@ const localStorageMock = (() => {
       store[key] = value
     },
     removeItem: (key: string) => {
-      const { [key]: _, ...rest } = store
-      store = rest
+      delete store[key]
     },
     clear: () => {
       store = {}

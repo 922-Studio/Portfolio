@@ -140,6 +140,20 @@ test.describe('Testimonials carousel autorotate', () => {
     await expect(page.locator(TRACK)).toHaveAttribute('data-index', '0');
   });
 
+  test('rotation stays paused until it is explicitly enabled again', async ({page}) => {
+    const rotation = page.getByRole('button', {name: 'Automatic rotation'});
+    await rotation.click();
+    await expect(rotation).toHaveAttribute('aria-pressed', 'false');
+    await page.mouse.move(0, 0);
+    await page.clock.runFor(45000);
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '0');
+    await rotation.click();
+    await expect(rotation).toHaveAttribute('aria-pressed', 'true');
+    await page.mouse.move(0, 0);
+    await page.clock.runFor(15000);
+    await expect(page.locator(TRACK)).toHaveAttribute('data-index', '1');
+  });
+
   test('an arrow click resets the countdown', async ({page}) => {
     await page.clock.runFor(10000);
     await page.locator(NEXT).click();
@@ -170,7 +184,7 @@ test.describe('Testimonials carousel autorotate on touch devices', () => {
 });
 
 test.describe('Testimonials carousel reduced motion', () => {
-  test.use({reducedMotion: 'reduce'});
+  test.use({contextOptions: {reducedMotion: 'reduce'}});
   test('no slide transition', async ({page}) => {
     await page.goto('/en');
     await expect(page.locator(TRACK)).toHaveCSS('transition-property', 'none');

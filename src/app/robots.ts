@@ -1,7 +1,11 @@
 import type {MetadataRoute} from 'next';
 import {isNoindex} from '@/noindex';
 
-export default function robots(): MetadataRoute.Robots {
+type RobotsWithRuleList = MetadataRoute.Robots & {
+  rules: Extract<MetadataRoute.Robots['rules'], unknown[]>;
+};
+
+export default function robots(): RobotsWithRuleList {
   if (isNoindex()) {
     return {rules: [{userAgent: '*', disallow: '/'}]};
   }

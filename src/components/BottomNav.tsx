@@ -45,7 +45,9 @@ export function BottomNav() {
     <nav
       data-always-visible={alwaysVisible || undefined}
       className={`fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background/80 backdrop-blur-md transition-all duration-300 ${
-        !alwaysVisible && hidden ? 'translate-y-full opacity-0' : 'translate-y-0 opacity-100'
+        !alwaysVisible && hidden
+          ? 'translate-y-full opacity-0 focus-within:translate-y-0 focus-within:opacity-100 focus-within:transition-none'
+          : 'translate-y-0 opacity-100'
       }`}
     >
       <div className="flex items-center gap-1 overflow-x-auto sm:justify-around px-2 py-2 scrollbar-hide">

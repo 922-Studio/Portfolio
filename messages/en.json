@@ -112,6 +112,7 @@
     "heading": "Testimonials",
     "scrollLabel": "Testimonial from {name}, scrollable",
     "carouselLabel": "Testimonials carousel",
+    "autoAdvance": "Automatic rotation",
     "slideLabel": "{current} of {total}",
     "previous": "Previous testimonial",
     "next": "Next testimonial",

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import {
   SiPython,
   SiPytest,
@@ -117,7 +118,7 @@ function TierGroup({title, hint, items}: {title: string; hint: string; items: St
           >
             <div className="rounded-xl bg-surface p-4 transition-all duration-200 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(99,102,241,0.3)]">
               {customIcon ? (
-                <img src={customIcon} alt={label} width={32} height={32} className="h-8 w-8" />
+                <Image src={customIcon} alt="" width={32} height={32} unoptimized className="h-8 w-8" />
               ) : Icon ? (
                 <Icon size={32} color={lightColor ? undefined : color} style={lightColor ? {'--icon-light': lightColor, '--icon-dark': color} as React.CSSProperties : undefined} className={lightColor ? 'stack-icon-themed' : undefined} />
               ) : (
