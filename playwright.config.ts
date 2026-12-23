@@ -1,7 +1,7 @@
 import {defineConfig, devices} from '@playwright/test';
 
 const isCI = !!process.env.CI;
-const port = isCI ? 3099 : 3098;
+const port = process.env.PORTFOLIO_E2E_PORT ?? (isCI ? 3099 : 3098);
 
 export default defineConfig({
   testDir: './e2e',

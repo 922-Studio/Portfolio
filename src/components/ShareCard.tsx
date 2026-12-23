@@ -1,6 +1,7 @@
 'use client';
 
 import {useState, useEffect, useCallback} from 'react';
+import {createPortal} from 'react-dom';
 import {X, Share2} from 'lucide-react';
 import {useTranslations, useLocale} from 'next-intl';
 import Image from 'next/image';
@@ -52,7 +53,7 @@ export function ShareCard() {
       </button>
 
       {/* Modal overlay */}
-      {open && (
+      {open && createPortal(
         <div
           data-testid="share-modal"
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
@@ -110,7 +111,8 @@ export function ShareCard() {
             </button>
           </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

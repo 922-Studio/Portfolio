@@ -246,6 +246,7 @@ export function TestimonialsSection() {
           <button
             type="button"
             onClick={goPrev}
+            data-carousel-arrow="previous"
             aria-label={t('previous')}
             aria-disabled={index === 0}
             className={`${ARROW_CLASS} sm:-left-14`}
@@ -255,6 +256,7 @@ export function TestimonialsSection() {
           <button
             type="button"
             onClick={goNext}
+            data-carousel-arrow="next"
             aria-label={t('next')}
             aria-disabled={index === last}
             className={`${ARROW_CLASS} sm:-right-14`}
